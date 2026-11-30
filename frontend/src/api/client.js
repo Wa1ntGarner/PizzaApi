@@ -1,0 +1,67 @@
+const API_BASE = '/api';
+
+async function request(path, options = {}) {
+  const response = await fetch(`${API_BASE}${path}`, {
+    credentials: 'include',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...(options.headers || {}),
+    },
+  });
+
+  const text = await response.text();
+  let data = null;
+  try {
+    data = text ? JSON.parse(text) : null;
+  } catch {
+    data = text || null;
+  }
+
+  if (!response.ok) {
+    const message =
+      (data && typeof data === 'object' && data.message) ||
+      (data && typeof data === 'object' && Array.isArray(data.errors) && data.errors.join('; ')) ||
+      (typeof data === 'string' && data) ||
+      `Ошибка ${response.status}`;
+    const error = new Error(message);
+    error.status = response.status;
+    error.data = data;
+    throw error;
+  }
+
+  return data;
+}
+
+function buildQuery(params = {}) {
+  const qs = new URLSearchParams();
+  Object.entries(params).forEach(([key, value]) => {
+    if (value !== undefined && value !== null && value !== '') {
+      qs.append(key, value);
+    }
+  });
+  const query = qs.toString();
+  return query ? `?${query}` : '';
+}
+
+export const api = {
+  // Меню (пиццы)
+  getPizzas: (params = {}) => request(`/pizzas${buildQuery(params)}`),
+  getPizza: (id) => request(`/pizzas/${id}`),
+  createPizza: (data) => request('/pizzas', { method: 'POST', body: JSON.stringify(data) }),
+  updatePizza: (id, data) => request(`/pizzas/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
+  deletePizza: (id) => request(`/pizzas/${id}`, { method: 'DELETE' }),
+
+  // Заказы
+  getOrders: (params = {}) => request(`/orders${buildQuery(params)}`),
+  createOrder: (data) => request('/orders', { method: 'POST', body: JSON.stringify(data) }),
+  updateOrderStatus: (id, status) =>
+    request(`/orders/${id}/status`, { method: 'PATCH', body: JSON.stringify({ status }) }),
+  deleteOrder: (id) => request(`/orders/${id}`, { method: 'DELETE' }),
+
+  // Аутентификация
+  register: (data) => request('/auth/register', { method: 'POST', body: JSON.stringify(data) }),
+  login: (data) => request('/auth/login', { method: 'POST', body: JSON.stringify(data) }),
+  logout: () => request('/auth/logout', { method: 'POST' }),
+  me: () => request('/auth/me'),
+};
