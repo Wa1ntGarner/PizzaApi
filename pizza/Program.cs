@@ -11,11 +11,12 @@ builder.Services.AddControllers();
 builder.Services.AddProblemDetails();
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 
-// CORS для React-клиента (учебный проект: фронтенд запускается на отдельном порту).
+// CORS для React-клиента: в разработке Vite запускается на http://localhost:5173,
+// поэтому политика разрешает запросы с этого источника вместе с cookie.
 builder.Services.AddCors(options =>
 {
-    options.AddDefaultPolicy(policy => policy
-        .SetIsOriginAllowed(_ => true)
+    options.AddPolicy("ReactClient", policy => policy
+        .WithOrigins("http://localhost:5173", "http://127.0.0.1:5173")
         .AllowAnyHeader()
         .AllowAnyMethod()
         .AllowCredentials());
@@ -88,7 +89,7 @@ if (app.Configuration.GetValue<bool>("ApplyMigrations"))
 }
 
 app.UseExceptionHandler();
-app.UseCors();
+app.UseCors("ReactClient");
 
 app.UseAuthentication();
 app.UseAuthorization();
