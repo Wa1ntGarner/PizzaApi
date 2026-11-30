@@ -37,4 +37,9 @@ public class AuthUserDto
     public string Email { get; set; } = string.Empty;
 
     public bool IsAuthenticated { get; set; }
+
+    /// <summary>
+    /// Роли пользователя: Admin — управление меню и заказами, Client — оформление заказов.
+    /// </summary>
+    public List<string> Roles { get; set; } = new();
 }

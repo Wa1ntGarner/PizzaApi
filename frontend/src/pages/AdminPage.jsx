@@ -46,6 +46,15 @@ export default function AdminPage() {
     );
   }
 
+  if (!user.roles?.includes('Admin')) {
+    return (
+      <div>
+        <h1>Админ-панель</h1>
+        <p>Раздел доступен только администратору. Войдите под учётной записью администратора.</p>
+      </div>
+    );
+  }
+
   const handleDelete = async (id) => {
     if (!window.confirm('Удалить пиццу?')) return;
     try {

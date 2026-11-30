@@ -19,7 +19,7 @@ export default function Layout() {
           <NavLink to="/cart" className={({ isActive }) => (isActive ? 'active' : '')}>
             Корзина ({count})
           </NavLink>
-          {user && (
+          {user?.roles?.includes('Admin') && (
             <NavLink to="/admin" className={({ isActive }) => (isActive ? 'active' : '')}>
               Админ
             </NavLink>

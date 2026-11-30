@@ -38,9 +38,16 @@ public class AuthController : ControllerBase
             return BadRequest(new { message = "Не удалось зарегистрировать пользователя.", errors });
         }
 
+        await _userManager.AddToRoleAsync(user, "Client");
         await _signInManager.SignInAsync(user, isPersistent: false);
 
-        return Ok(new AuthUserDto { Email = user.Email ?? string.Empty, IsAuthenticated = true });
+        var roles = await _userManager.GetRolesAsync(user);
+        return Ok(new AuthUserDto
+        {
+            Email = user.Email ?? string.Empty,
+            IsAuthenticated = true,
+            Roles = roles.ToList()
+        });
     }
 
     /// <summary>
@@ -63,7 +70,16 @@ public class AuthController : ControllerBase
         }
 
         var user = await _userManager.FindByEmailAsync(request.Email);
-        return Ok(new AuthUserDto { Email = user?.Email ?? request.Email, IsAuthenticated = true });
+        var userRoles = user is null
+            ? new List<string>()
+            : (await _userManager.GetRolesAsync(user)).ToList();
+
+        return Ok(new AuthUserDto
+        {
+            Email = user?.Email ?? request.Email,
+            IsAuthenticated = true,
+            Roles = userRoles
+        });
     }
 
     /// <summary>
@@ -83,14 +99,20 @@ public class AuthController : ControllerBase
     /// </summary>
     [HttpGet("me")]
     [ProducesResponseType(typeof(AuthUserDto), StatusCodes.Status200OK)]
-    public IActionResult Me()
+    public async Task<IActionResult> Me()
     {
         if (User.Identity?.IsAuthenticated == true)
         {
+            var user = await _userManager.GetUserAsync(User);
+            var roles = user is null
+                ? new List<string>()
+                : (await _userManager.GetRolesAsync(user)).ToList();
+
             return Ok(new AuthUserDto
             {
                 Email = User.Identity.Name ?? string.Empty,
-                IsAuthenticated = true
+                IsAuthenticated = true,
+                Roles = roles
             });
         }
 

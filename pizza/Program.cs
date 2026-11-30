@@ -77,6 +77,27 @@ if (app.Configuration.GetValue<bool>("ApplyMigrations"))
         {
             appDb.Database.Migrate();
             authDb.Database.Migrate();
+
+            // Роли и учётная запись администратора создаются один раз при первом запуске.
+            var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
+            var userManager = scope.ServiceProvider.GetRequiredService<UserManager<IdentityUser>>();
+            foreach (var role in new[] { "Admin", "Client" })
+            {
+                if (!await roleManager.RoleExistsAsync(role))
+                {
+                    await roleManager.CreateAsync(new IdentityRole(role));
+                }
+            }
+
+            const string adminEmail = "admin@pizzadash.ru";
+            if (await userManager.FindByEmailAsync(adminEmail) is null)
+            {
+                var adminUser = new IdentityUser { UserName = adminEmail, Email = adminEmail };
+                await userManager.CreateAsync(adminUser, "Admin12345!");
+                await userManager.AddToRoleAsync(adminUser, "Admin");
+                app.Logger.LogInformation("Создан администратор {Email}.", adminEmail);
+            }
+
             app.Logger.LogInformation("Миграции применены (попытка {Attempt}).", attempt);
             break;
         }
