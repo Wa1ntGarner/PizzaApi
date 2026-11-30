@@ -71,6 +71,26 @@ namespace PizzaApi.Data.Migrations.App
                             CustomerPhone = "+7-900-000-00-01",
                             Status = "Completed",
                             TotalPrice = 1040m
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Address = "г. Москва, ул. Тверская, д. 1",
+                            CreatedAt = new DateTime(2026, 1, 15, 13, 0, 0, 0, DateTimeKind.Utc),
+                            CustomerName = "Мария Иванова",
+                            CustomerPhone = "+7-900-000-00-02",
+                            Status = "Delivering",
+                            TotalPrice = 1690m
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Address = "г. Москва, пр-т Мира, д. 20",
+                            CreatedAt = new DateTime(2026, 1, 15, 14, 0, 0, 0, DateTimeKind.Utc),
+                            CustomerName = "Алексей Смирнов",
+                            CustomerPhone = "+7-900-000-00-03",
+                            Status = "New",
+                            TotalPrice = 869m
                         });
                 });
 
@@ -119,6 +139,30 @@ namespace PizzaApi.Data.Migrations.App
                             PizzaId = 2,
                             Quantity = 1,
                             UnitPrice = 590m
+                        },
+                        new
+                        {
+                            Id = 3,
+                            OrderId = 2,
+                            PizzaId = 3,
+                            Quantity = 2,
+                            UnitPrice = 620m
+                        },
+                        new
+                        {
+                            Id = 4,
+                            OrderId = 2,
+                            PizzaId = 1,
+                            Quantity = 1,
+                            UnitPrice = 450m
+                        },
+                        new
+                        {
+                            Id = 5,
+                            OrderId = 3,
+                            PizzaId = 4,
+                            Quantity = 1,
+                            UnitPrice = 720m
                         });
                 });
 
@@ -240,6 +284,61 @@ namespace PizzaApi.Data.Migrations.App
                             IsVegetarian = false,
                             Name = "Дьябло",
                             Price = 680m
+                        },
+                        new
+                        {
+                            Id = 8,
+                            CreatedAt = new DateTime(2026, 1, 15, 9, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Соус барбекю, курица, бекон, лук",
+                            DiameterCm = 35,
+                            IsAvailable = true,
+                            IsVegetarian = false,
+                            Name = "Барбекю",
+                            Price = 690m
+                        },
+                        new
+                        {
+                            Id = 9,
+                            CreatedAt = new DateTime(2026, 1, 15, 9, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Курица, салат, пармезан, соус цезарь",
+                            DiameterCm = 30,
+                            IsAvailable = true,
+                            IsVegetarian = false,
+                            Name = "Цезарь",
+                            Price = 660m
+                        },
+                        new
+                        {
+                            Id = 10,
+                            CreatedAt = new DateTime(2026, 1, 15, 9, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Шампиньоны, моцарелла, сливочный соус",
+                            DiameterCm = 30,
+                            IsAvailable = true,
+                            IsVegetarian = true,
+                            Name = "Грибная",
+                            Price = 580m
+                        },
+                        new
+                        {
+                            Id = 11,
+                            CreatedAt = new DateTime(2026, 1, 15, 9, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Креветки, мидии, моцарелла, чеснок",
+                            DiameterCm = 35,
+                            IsAvailable = true,
+                            IsVegetarian = false,
+                            Name = "Морская",
+                            Price = 850m
+                        },
+                        new
+                        {
+                            Id = 12,
+                            CreatedAt = new DateTime(2026, 1, 15, 9, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Двойная пепперони, моцарелла",
+                            DiameterCm = 40,
+                            IsAvailable = true,
+                            IsVegetarian = false,
+                            Name = "Пепперони XL",
+                            Price = 790m
                         });
                 });
 

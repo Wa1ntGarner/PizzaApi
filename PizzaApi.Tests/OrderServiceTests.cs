@@ -126,6 +126,106 @@ public class OrderServiceTests
         Assert.Contains("хотя бы одну позицию", exception.Message);
     }
 
+    [Fact]
+    public async Task UpdateOrderStatusAsync_ValidTransition_UpdatesStatus()
+    {
+        await using var context = TestDbFactory.CreateContext();
+        var pizza = await AddPizzaAsync(context, price: 450m);
+        var service = new OrderService(context);
+
+        var order = await service.CreateOrderAsync(new CreateOrderRequest
+        {
+            CustomerName = CustomerName,
+            CustomerPhone = CustomerPhone,
+            Address = Address,
+            Items = { new CreateOrderItemRequest { PizzaId = pizza.Id, Quantity = 1 } }
+        });
+
+        var updated = await service.UpdateOrderStatusAsync(order.Id, OrderStatus.Cooking);
+
+        Assert.NotNull(updated);
+        Assert.Equal(OrderStatus.Cooking.ToString(), updated!.Status);
+    }
+
+    [Fact]
+    public async Task UpdateOrderStatusAsync_InvalidTransition_ThrowsInvalidOperationException()
+    {
+        await using var context = TestDbFactory.CreateContext();
+        var pizza = await AddPizzaAsync(context, price: 450m);
+        var service = new OrderService(context);
+
+        var order = await service.CreateOrderAsync(new CreateOrderRequest
+        {
+            CustomerName = CustomerName,
+            CustomerPhone = CustomerPhone,
+            Address = Address,
+            Items = { new CreateOrderItemRequest { PizzaId = pizza.Id, Quantity = 1 } }
+        });
+
+        await Assert.ThrowsAsync<InvalidOperationException>(
+            () => service.UpdateOrderStatusAsync(order.Id, OrderStatus.Delivering));
+    }
+
+    [Fact]
+    public async Task UpdateOrderStatusAsync_UnknownId_ReturnsNull()
+    {
+        await using var context = TestDbFactory.CreateContext();
+        var service = new OrderService(context);
+
+        Assert.Null(await service.UpdateOrderStatusAsync(999, OrderStatus.Cooking));
+    }
+
+    [Fact]
+    public async Task DeleteOrderAsync_DeletesOrder()
+    {
+        await using var context = TestDbFactory.CreateContext();
+        var pizza = await AddPizzaAsync(context, price: 450m);
+        var service = new OrderService(context);
+
+        var order = await service.CreateOrderAsync(new CreateOrderRequest
+        {
+            CustomerName = CustomerName,
+            CustomerPhone = CustomerPhone,
+            Address = Address,
+            Items = { new CreateOrderItemRequest { PizzaId = pizza.Id, Quantity = 1 } }
+        });
+
+        Assert.True(await service.DeleteOrderAsync(order.Id));
+        Assert.Null(await service.GetOrderAsync(order.Id));
+    }
+
+    [Fact]
+    public async Task DeleteOrderAsync_UnknownId_ReturnsFalse()
+    {
+        await using var context = TestDbFactory.CreateContext();
+        var service = new OrderService(context);
+
+        Assert.False(await service.DeleteOrderAsync(999));
+    }
+
+    [Fact]
+    public async Task GetOrdersAsync_WithStatusFilter_ReturnsOnlyMatching()
+    {
+        await using var context = TestDbFactory.CreateContext();
+        var pizza = await AddPizzaAsync(context, price: 450m);
+        var service = new OrderService(context);
+
+        var order = await service.CreateOrderAsync(new CreateOrderRequest
+        {
+            CustomerName = CustomerName,
+            CustomerPhone = CustomerPhone,
+            Address = Address,
+            Items = { new CreateOrderItemRequest { PizzaId = pizza.Id, Quantity = 1 } }
+        });
+
+        await service.UpdateOrderStatusAsync(order.Id, OrderStatus.Cooking);
+
+        var result = await service.GetOrdersAsync(status: "Cooking");
+
+        Assert.Single(result.Items);
+        Assert.Equal("Cooking", result.Items.Single().Status);
+    }
+
     private static async Task<Pizza> AddPizzaAsync(AppDbContext context, decimal price, bool isAvailable = true)
     {
         var pizza = new Pizza

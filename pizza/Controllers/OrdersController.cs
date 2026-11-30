@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using PizzaApi.DTOs;
+using PizzaApi.Models;
 using PizzaApi.Services;
 
 namespace PizzaApi.Controllers;
@@ -24,14 +25,19 @@ public class OrdersController : ControllerBase
     }
 
     /// <summary>
-    /// Возвращает все заказы.
+    /// Возвращает заказы с фильтром по статусу и имени клиента и пагинацией.
     /// </summary>
     [HttpGet]
-    [ProducesResponseType(typeof(IReadOnlyList<OrderDto>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(PagedResult<OrderDto>), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
-    public async Task<ActionResult<IReadOnlyList<OrderDto>>> GetAll(CancellationToken cancellationToken)
+    public async Task<ActionResult<PagedResult<OrderDto>>> GetAll(
+        [FromQuery] string? status = null,
+        [FromQuery] string? customer = null,
+        [FromQuery] int page = 1,
+        [FromQuery] int pageSize = 20,
+        CancellationToken cancellationToken = default)
     {
-        var orders = await _orderService.GetOrdersAsync(cancellationToken);
+        var orders = await _orderService.GetOrdersAsync(status, customer, page, pageSize, cancellationToken);
         return Ok(orders);
     }
 
@@ -79,5 +85,59 @@ public class OrdersController : ControllerBase
         {
             return BadRequest(new { message = exception.Message });
         }
+    }
+
+    /// <summary>
+    /// Изменяет статус заказа с проверкой допустимых переходов.
+    /// </summary>
+    [HttpPatch("{id:int}/status")]
+    [ProducesResponseType(typeof(OrderDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<ActionResult<OrderDto>> UpdateStatus(
+        int id,
+        [FromBody] UpdateOrderStatusRequest request,
+        CancellationToken cancellationToken)
+    {
+        if (!Enum.TryParse<OrderStatus>(request.Status, ignoreCase: true, out var newStatus))
+        {
+            var allowed = string.Join(", ", Enum.GetNames<OrderStatus>());
+            return BadRequest(new { message = $"Неизвестный статус «{request.Status}». Допустимые значения: {allowed}." });
+        }
+
+        try
+        {
+            var order = await _orderService.UpdateOrderStatusAsync(id, newStatus, cancellationToken);
+            if (order is null)
+            {
+                return NotFound(new { message = $"Заказ с идентификатором {id} не найден." });
+            }
+
+            _logger.LogInformation("Статус заказа {OrderId} изменён на {Status}.", order.Id, order.Status);
+            return Ok(order);
+        }
+        catch (InvalidOperationException exception)
+        {
+            return BadRequest(new { message = exception.Message });
+        }
+    }
+
+    /// <summary>
+    /// Удаляет заказ.
+    /// </summary>
+    [HttpDelete("{id:int}")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> Delete(int id, CancellationToken cancellationToken)
+    {
+        var deleted = await _orderService.DeleteOrderAsync(id, cancellationToken);
+        if (!deleted)
+        {
+            return NotFound(new { message = $"Заказ с идентификатором {id} не найден." });
+        }
+
+        return NoContent();
     }
 }

@@ -18,6 +18,13 @@ internal static class TestDbFactory
         var context = new AppDbContext(options);
         context.Database.EnsureCreated();
 
+        // Изоляция тестов: удаляем стартовые (seed) данные,
+        // чтобы каждый тест работал с пустой базой.
+        context.OrderItems.RemoveRange(context.OrderItems);
+        context.Orders.RemoveRange(context.Orders);
+        context.Pizzas.RemoveRange(context.Pizzas);
+        context.SaveChanges();
+
         return context;
     }
 }

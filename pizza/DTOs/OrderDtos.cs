@@ -72,3 +72,12 @@ public class CreateOrderItemRequest
     [Range(1, 20, ErrorMessage = "Количество одной пиццы должно быть от 1 до 20.")]
     public int Quantity { get; set; }
 }
+
+/// <summary>
+/// Новый статус заказа.
+/// </summary>
+public class UpdateOrderStatusRequest
+{
+    [Required(ErrorMessage = "Статус обязателен.")]
+    public string Status { get; set; } = string.Empty;
+}

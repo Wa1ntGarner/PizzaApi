@@ -143,6 +143,61 @@ public class AppDbContext : DbContext
                 IsVegetarian = false,
                 IsAvailable = false,
                 CreatedAt = createdAt
+            },
+            new Pizza
+            {
+                Id = 8,
+                Name = "Барбекю",
+                Description = "Соус барбекю, курица, бекон, лук",
+                Price = 690m,
+                DiameterCm = 35,
+                IsVegetarian = false,
+                IsAvailable = true,
+                CreatedAt = createdAt
+            },
+            new Pizza
+            {
+                Id = 9,
+                Name = "Цезарь",
+                Description = "Курица, салат, пармезан, соус цезарь",
+                Price = 660m,
+                DiameterCm = 30,
+                IsVegetarian = false,
+                IsAvailable = true,
+                CreatedAt = createdAt
+            },
+            new Pizza
+            {
+                Id = 10,
+                Name = "Грибная",
+                Description = "Шампиньоны, моцарелла, сливочный соус",
+                Price = 580m,
+                DiameterCm = 30,
+                IsVegetarian = true,
+                IsAvailable = true,
+                CreatedAt = createdAt
+            },
+            new Pizza
+            {
+                Id = 11,
+                Name = "Морская",
+                Description = "Креветки, мидии, моцарелла, чеснок",
+                Price = 850m,
+                DiameterCm = 35,
+                IsVegetarian = false,
+                IsAvailable = true,
+                CreatedAt = createdAt
+            },
+            new Pizza
+            {
+                Id = 12,
+                Name = "Пепперони XL",
+                Description = "Двойная пепперони, моцарелла",
+                Price = 790m,
+                DiameterCm = 40,
+                IsVegetarian = false,
+                IsAvailable = true,
+                CreatedAt = createdAt
             });
 
         modelBuilder.Entity<Order>().HasData(
@@ -155,6 +210,26 @@ public class AppDbContext : DbContext
                 Status = OrderStatus.Completed,
                 TotalPrice = 1040m,
                 CreatedAt = createdAt.AddHours(3)
+            },
+            new Order
+            {
+                Id = 2,
+                CustomerName = "Мария Иванова",
+                CustomerPhone = "+7-900-000-00-02",
+                Address = "г. Москва, ул. Тверская, д. 1",
+                Status = OrderStatus.Delivering,
+                TotalPrice = 1690m,
+                CreatedAt = createdAt.AddHours(4)
+            },
+            new Order
+            {
+                Id = 3,
+                CustomerName = "Алексей Смирнов",
+                CustomerPhone = "+7-900-000-00-03",
+                Address = "г. Москва, пр-т Мира, д. 20",
+                Status = OrderStatus.New,
+                TotalPrice = 869m,
+                CreatedAt = createdAt.AddHours(5)
             });
 
         modelBuilder.Entity<OrderItem>().HasData(
@@ -173,6 +248,30 @@ public class AppDbContext : DbContext
                 PizzaId = 2,
                 Quantity = 1,
                 UnitPrice = 590m
+            },
+            new OrderItem
+            {
+                Id = 3,
+                OrderId = 2,
+                PizzaId = 3,
+                Quantity = 2,
+                UnitPrice = 620m
+            },
+            new OrderItem
+            {
+                Id = 4,
+                OrderId = 2,
+                PizzaId = 1,
+                Quantity = 1,
+                UnitPrice = 450m
+            },
+            new OrderItem
+            {
+                Id = 5,
+                OrderId = 3,
+                PizzaId = 4,
+                Quantity = 1,
+                UnitPrice = 720m
             });
     }
 }

@@ -10,16 +10,25 @@ namespace PizzaApi.Services;
 /// </summary>
 public interface IOrderService
 {
-    Task<IReadOnlyList<OrderDto>> GetOrdersAsync(CancellationToken cancellationToken = default);
+    Task<PagedResult<OrderDto>> GetOrdersAsync(
+        string? status = null,
+        string? customer = null,
+        int page = 1,
+        int pageSize = 20,
+        CancellationToken cancellationToken = default);
 
     Task<OrderDto?> GetOrderAsync(int id, CancellationToken cancellationToken = default);
 
     Task<OrderDto> CreateOrderAsync(CreateOrderRequest request, CancellationToken cancellationToken = default);
+
+    Task<OrderDto?> UpdateOrderStatusAsync(int id, OrderStatus newStatus, CancellationToken cancellationToken = default);
+
+    Task<bool> DeleteOrderAsync(int id, CancellationToken cancellationToken = default);
 }
 
 /// <summary>
 /// Бизнес-правила оформления заказов: проверка позиций,
-/// фиксация цены и расчёт стоимости доставки.
+/// фиксация цены, расчёт стоимости доставки и смена статусов.
 /// </summary>
 public class OrderService : IOrderService
 {
@@ -35,6 +44,7 @@ public class OrderService : IOrderService
     private const int MaxCustomerNameLength = 100;
     private const int MaxPhoneLength = 20;
     private const int MaxAddressLength = 200;
+    private const int MaxPageSize = 100;
 
     private readonly AppDbContext _db;
 
@@ -49,13 +59,44 @@ public class OrderService : IOrderService
     public static decimal CalculateDeliveryFee(decimal subtotal)
         => subtotal >= FreeDeliveryThreshold ? 0m : DeliveryFee;
 
-    public async Task<IReadOnlyList<OrderDto>> GetOrdersAsync(CancellationToken cancellationToken = default)
+    public async Task<PagedResult<OrderDto>> GetOrdersAsync(
+        string? status = null,
+        string? customer = null,
+        int page = 1,
+        int pageSize = 20,
+        CancellationToken cancellationToken = default)
     {
-        var orders = await QueryWithItems()
+        page = Math.Max(1, page);
+        pageSize = Math.Clamp(pageSize, 1, MaxPageSize);
+
+        var query = QueryWithItems();
+
+        if (!string.IsNullOrWhiteSpace(status) && Enum.TryParse<OrderStatus>(status, ignoreCase: true, out var parsedStatus))
+        {
+            query = query.Where(order => order.Status == parsedStatus);
+        }
+
+        if (!string.IsNullOrWhiteSpace(customer))
+        {
+            var term = customer.Trim();
+            query = query.Where(order => order.CustomerName.Contains(term));
+        }
+
+        var totalCount = await query.CountAsync(cancellationToken);
+
+        var orders = await query
             .OrderByDescending(order => order.CreatedAt)
+            .Skip((page - 1) * pageSize)
+            .Take(pageSize)
             .ToListAsync(cancellationToken);
 
-        return orders.Select(ToDto).ToList();
+        return new PagedResult<OrderDto>
+        {
+            Items = orders.Select(ToDto).ToList(),
+            Page = page,
+            PageSize = pageSize,
+            TotalCount = totalCount
+        };
     }
 
     public async Task<OrderDto?> GetOrderAsync(int id, CancellationToken cancellationToken = default)
@@ -147,6 +188,63 @@ public class OrderService : IOrderService
         await _db.SaveChangesAsync(cancellationToken);
 
         return await GetOrderAsync(order.Id, cancellationToken) ?? ToDto(order);
+    }
+
+    public async Task<OrderDto?> UpdateOrderStatusAsync(int id, OrderStatus newStatus, CancellationToken cancellationToken = default)
+    {
+        var order = await _db.Orders
+            .Include(item => item.Items)
+            .ThenInclude(item => item.Pizza)
+            .FirstOrDefaultAsync(item => item.Id == id, cancellationToken);
+
+        if (order is null)
+        {
+            return null;
+        }
+
+        if (!IsValidTransition(order.Status, newStatus))
+        {
+            throw new InvalidOperationException(
+                $"Недопустимый переход статуса заказа: из «{order.Status}» в «{newStatus}».");
+        }
+
+        order.Status = newStatus;
+        await _db.SaveChangesAsync(cancellationToken);
+
+        return ToDto(order);
+    }
+
+    public async Task<bool> DeleteOrderAsync(int id, CancellationToken cancellationToken = default)
+    {
+        var order = await _db.Orders.FirstOrDefaultAsync(item => item.Id == id, cancellationToken);
+        if (order is null)
+        {
+            return false;
+        }
+
+        _db.Orders.Remove(order);
+        await _db.SaveChangesAsync(cancellationToken);
+
+        return true;
+    }
+
+    /// <summary>
+    /// Допустимые переходы статусов заказа.
+    /// </summary>
+    private static bool IsValidTransition(OrderStatus current, OrderStatus next)
+    {
+        if (current == next)
+        {
+            return true;
+        }
+
+        return current switch
+        {
+            OrderStatus.New => next is OrderStatus.Cooking or OrderStatus.Cancelled,
+            OrderStatus.Cooking => next is OrderStatus.Delivering or OrderStatus.Cancelled,
+            OrderStatus.Delivering => next is OrderStatus.Completed,
+            _ => false
+        };
     }
 
     private IQueryable<Order> QueryWithItems() => _db.Orders
