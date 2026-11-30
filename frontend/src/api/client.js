@@ -19,10 +19,13 @@ async function request(path, options = {}) {
   }
 
   if (!response.ok) {
+    // Ошибки сервера приходят либо в JSON, либо HTML-страницей прокси (502, 504).
+    const isHtml = typeof data === 'string' && data.trim().startsWith('<');
     const message =
       (data && typeof data === 'object' && data.message) ||
       (data && typeof data === 'object' && Array.isArray(data.errors) && data.errors.join('; ')) ||
-      (typeof data === 'string' && data) ||
+      (!isHtml && typeof data === 'string' && data) ||
+      (isHtml && `Сервер недоступен (код ${response.status}). Попробуйте обновить страницу позже.`) ||
       `Ошибка ${response.status}`;
     const error = new Error(message);
     error.status = response.status;
