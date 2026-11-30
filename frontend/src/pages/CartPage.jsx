@@ -11,7 +11,9 @@ export default function CartPage() {
   const [status, setStatus] = useState('');
   const [error, setError] = useState('');
 
-  if (items.length === 0) {
+  // Пустая корзина показывается только до оформления заказа:
+  // после успешного заказа пользователь должен увидеть номер и сумму заказа.
+  if (items.length === 0 && !status) {
     return (
       <div>
         <h1>Корзина</h1>
@@ -48,39 +50,47 @@ export default function CartPage() {
   return (
     <div>
       <h1>Корзина</h1>
-      {items.map((item) => (
-        <div key={item.pizzaId} className="cart-row">
-          <span style={{ flex: 1 }}>{item.name}</span>
-          <input
-            type="number"
-            min="1"
-            max="20"
-            value={item.quantity}
-            onChange={(event) => updateQuantity(item.pizzaId, Number(event.target.value))}
-          />
-          <span>{item.price * item.quantity} ₽</span>
-          <button onClick={() => removeItem(item.pizzaId)}>✕</button>
-        </div>
-      ))}
-      <p>
-        Итого: <strong>{total} ₽</strong>
-      </p>
-
-      {!user && (
-        <p>
-          Чтобы оформить заказ, <Link to="/login">войдите</Link> или{' '}
-          <Link to="/register">зарегистрируйтесь</Link>.
-        </p>
-      )}
-
-      <form onSubmit={submit} className="form" style={{ maxWidth: '100%' }}>
-        <input placeholder="Имя" value={form.customerName} onChange={update('customerName')} required />
-        <input placeholder="Телефон" value={form.customerPhone} onChange={update('customerPhone')} required />
-        <input placeholder="Адрес доставки" value={form.address} onChange={update('address')} required />
-        <button type="submit">Оформить заказ</button>
-      </form>
 
       {status && <p className="success">{status}</p>}
+
+      {items.length > 0 && (
+        <>
+          {items.map((item) => (
+            <div key={item.pizzaId} className="cart-row">
+              <span style={{ flex: 1 }}>{item.name}</span>
+              <input
+                type="number"
+                min="1"
+                max="20"
+                value={item.quantity}
+                onChange={(event) => updateQuantity(item.pizzaId, Number(event.target.value))}
+              />
+              <span>{item.price * item.quantity} ₽</span>
+              <button onClick={() => removeItem(item.pizzaId)}>✕</button>
+            </div>
+          ))}
+          <p>
+            Итого: <strong>{total} ₽</strong>
+          </p>
+
+          {!user && (
+            <p>
+              Чтобы оформить заказ, <Link to="/login">войдите</Link> или{' '}
+              <Link to="/register">зарегистрируйтесь</Link>.
+            </p>
+          )}
+
+          <form onSubmit={submit} className="form" style={{ maxWidth: '100%' }}>
+            <input placeholder="Имя" value={form.customerName} onChange={update('customerName')} required />
+            <input placeholder="Телефон" value={form.customerPhone} onChange={update('customerPhone')} required />
+            <input placeholder="Адрес доставки" value={form.address} onChange={update('address')} required />
+            <button type="submit">Оформить заказ</button>
+          </form>
+        </>
+      )}
+
+      {items.length === 0 && status && <Link to="/">Вернуться в меню</Link>}
+
       {error && <p className="error">{error}</p>}
     </div>
   );
