@@ -40,6 +40,11 @@ export default function PizzaDetailPage() {
   return (
     <div className="detail">
       <h1>{pizza.name}</h1>
+      <img
+        className="detail-image"
+        src={pizza.imageUrl || '/images/pizza.svg'}
+        alt={pizza.name}
+      />
       <p>{pizza.description}</p>
       <p>
         Цена: <strong>{pizza.price} ₽</strong>

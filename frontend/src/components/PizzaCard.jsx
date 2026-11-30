@@ -10,6 +10,12 @@ export default function PizzaCard({ pizza }) {
   return (
     <article className="card">
       <Link to={`/pizzas/${pizza.id}`}>
+        <img
+          className="card-image"
+          src={pizza.imageUrl || '/images/pizza.svg'}
+          alt={pizza.name}
+          loading="lazy"
+        />
         <h3>{pizza.name}</h3>
         <p className="desc">{pizza.description}</p>
         <p className="price">{pizza.price} ₽</p>

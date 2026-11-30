@@ -20,6 +20,8 @@ public class PizzaDto
     public bool IsVegetarian { get; set; }
 
     public bool IsAvailable { get; set; }
+
+    public string? ImageUrl { get; set; }
 }
 
 /// <summary>
@@ -39,6 +41,9 @@ public class CreatePizzaRequest
     public int DiameterCm { get; set; }
 
     public bool IsVegetarian { get; set; }
+
+    [MaxLength(300, ErrorMessage = "Адрес изображения не должен превышать 300 символов.")]
+    public string? ImageUrl { get; set; }
 }
 
 /// <summary>
@@ -60,4 +65,7 @@ public class UpdatePizzaRequest
     public bool IsVegetarian { get; set; }
 
     public bool IsAvailable { get; set; }
+
+    [MaxLength(300, ErrorMessage = "Адрес изображения не должен превышать 300 символов.")]
+    public string? ImageUrl { get; set; }
 }

@@ -145,6 +145,7 @@ public class PizzaService : IPizzaService
             Price = request.Price,
             DiameterCm = request.DiameterCm,
             IsVegetarian = request.IsVegetarian,
+            ImageUrl = request.ImageUrl,
             IsAvailable = true,
             CreatedAt = DateTime.UtcNow
         };
@@ -180,6 +181,7 @@ public class PizzaService : IPizzaService
         pizza.DiameterCm = request.DiameterCm;
         pizza.IsVegetarian = request.IsVegetarian;
         pizza.IsAvailable = request.IsAvailable;
+        pizza.ImageUrl = request.ImageUrl;
 
         await _db.SaveChangesAsync(cancellationToken);
 
@@ -251,6 +253,7 @@ public class PizzaService : IPizzaService
         Price = pizza.Price,
         DiameterCm = pizza.DiameterCm,
         IsVegetarian = pizza.IsVegetarian,
-        IsAvailable = pizza.IsAvailable
+        IsAvailable = pizza.IsAvailable,
+        ImageUrl = pizza.ImageUrl
     };
 }

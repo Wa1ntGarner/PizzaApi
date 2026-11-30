@@ -28,6 +28,7 @@ public class AppDbContext : DbContext
             entity.ToTable("Pizzas");
             entity.Property(pizza => pizza.Name).IsRequired().HasMaxLength(80);
             entity.Property(pizza => pizza.Description).HasMaxLength(400);
+            entity.Property(pizza => pizza.ImageUrl).HasMaxLength(300);
             entity.Property(pizza => pizza.Price).HasPrecision(9, 2);
             entity.HasIndex(pizza => pizza.Name).IsUnique();
         });
@@ -76,6 +77,8 @@ public class AppDbContext : DbContext
                 DiameterCm = 30,
                 IsVegetarian = true,
                 IsAvailable = true,
+                ImageUrl = "/images/margarita.svg",
+
                 CreatedAt = createdAt
             },
             new Pizza
@@ -87,6 +90,8 @@ public class AppDbContext : DbContext
                 DiameterCm = 30,
                 IsVegetarian = false,
                 IsAvailable = true,
+                ImageUrl = "/images/pepperoni.svg",
+
                 CreatedAt = createdAt
             },
             new Pizza
@@ -98,6 +103,8 @@ public class AppDbContext : DbContext
                 DiameterCm = 30,
                 IsVegetarian = true,
                 IsAvailable = true,
+                ImageUrl = "/images/cheese.svg",
+
                 CreatedAt = createdAt
             },
             new Pizza
@@ -109,6 +116,8 @@ public class AppDbContext : DbContext
                 DiameterCm = 40,
                 IsVegetarian = false,
                 IsAvailable = true,
+                ImageUrl = "/images/meat.svg",
+
                 CreatedAt = createdAt
             },
             new Pizza
@@ -120,6 +129,8 @@ public class AppDbContext : DbContext
                 DiameterCm = 35,
                 IsVegetarian = false,
                 IsAvailable = true,
+                ImageUrl = "/images/hawaiian.svg",
+
                 CreatedAt = createdAt
             },
             new Pizza
@@ -131,6 +142,8 @@ public class AppDbContext : DbContext
                 DiameterCm = 30,
                 IsVegetarian = true,
                 IsAvailable = true,
+                ImageUrl = "/images/veggie.svg",
+
                 CreatedAt = createdAt
             },
             new Pizza
@@ -142,6 +155,8 @@ public class AppDbContext : DbContext
                 DiameterCm = 35,
                 IsVegetarian = false,
                 IsAvailable = false,
+                ImageUrl = "/images/diablo.svg",
+
                 CreatedAt = createdAt
             },
             new Pizza
@@ -153,6 +168,8 @@ public class AppDbContext : DbContext
                 DiameterCm = 35,
                 IsVegetarian = false,
                 IsAvailable = true,
+                ImageUrl = "/images/bbq.svg",
+
                 CreatedAt = createdAt
             },
             new Pizza
@@ -164,6 +181,8 @@ public class AppDbContext : DbContext
                 DiameterCm = 30,
                 IsVegetarian = false,
                 IsAvailable = true,
+                ImageUrl = "/images/cheese.svg",
+
                 CreatedAt = createdAt
             },
             new Pizza
@@ -175,6 +194,8 @@ public class AppDbContext : DbContext
                 DiameterCm = 30,
                 IsVegetarian = true,
                 IsAvailable = true,
+                ImageUrl = "/images/mushroom.svg",
+
                 CreatedAt = createdAt
             },
             new Pizza
@@ -186,6 +207,8 @@ public class AppDbContext : DbContext
                 DiameterCm = 35,
                 IsVegetarian = false,
                 IsAvailable = true,
+                ImageUrl = "/images/sea.svg",
+
                 CreatedAt = createdAt
             },
             new Pizza
@@ -197,6 +220,8 @@ public class AppDbContext : DbContext
                 DiameterCm = 40,
                 IsVegetarian = false,
                 IsAvailable = true,
+                ImageUrl = "/images/pepperoni-xl.svg",
+
                 CreatedAt = createdAt
             });
 

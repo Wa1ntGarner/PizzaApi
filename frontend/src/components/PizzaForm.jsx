@@ -9,6 +9,7 @@ export default function PizzaForm({ pizza, onSaved, onCancel }) {
     diameterCm: pizza?.diameterCm ?? 30,
     isVegetarian: pizza?.isVegetarian ?? false,
     isAvailable: pizza?.isAvailable ?? true,
+    imageUrl: pizza?.imageUrl || '',
   });
   const [error, setError] = useState('');
 
@@ -66,6 +67,11 @@ export default function PizzaForm({ pizza, onSaved, onCancel }) {
         <input type="checkbox" checked={form.isVegetarian} onChange={update('isVegetarian')} />{' '}
         Вегетарианская
       </label>
+      <input
+        placeholder="Адрес изображения (/images/margarita.svg)"
+        value={form.imageUrl}
+        onChange={update('imageUrl')}
+      />
       {pizza && (
         <label>
           <input type="checkbox" checked={form.isAvailable} onChange={update('isAvailable')} />{' '}

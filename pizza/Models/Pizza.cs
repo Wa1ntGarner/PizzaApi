@@ -19,6 +19,9 @@ public class Pizza
 
     public bool IsAvailable { get; set; } = true;
 
+    /// <summary>Путь к изображению пиццы (например, /images/margarita.svg).</summary>
+    public string? ImageUrl { get; set; }
+
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
     public ICollection<OrderItem> OrderItems { get; set; } = new List<OrderItem>();

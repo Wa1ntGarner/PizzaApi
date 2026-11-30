@@ -237,3 +237,30 @@ form input {
   text-align: left;
   font-size: 14px;
 }
+
+/* изображения пицц */
+.card-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  background: #fdf3e3;
+}
+
+.card a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.detail-image {
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 14px;
+  margin: 8px 0 16px;
+  background: #fdf3e3;
+}

@@ -185,6 +185,10 @@ namespace PizzaApi.Data.Migrations.App
                     b.Property<int>("DiameterCm")
                         .HasColumnType("int");
 
+                    b.Property<string>("ImageUrl")
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
                     b.Property<bool>("IsAvailable")
                         .HasColumnType("bit");
 
@@ -214,6 +218,7 @@ namespace PizzaApi.Data.Migrations.App
                             CreatedAt = new DateTime(2026, 1, 15, 9, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Томатный соус, моцарелла, базилик",
                             DiameterCm = 30,
+                            ImageUrl = "/images/margarita.svg",
                             IsAvailable = true,
                             IsVegetarian = true,
                             Name = "Маргарита",
@@ -225,6 +230,7 @@ namespace PizzaApi.Data.Migrations.App
                             CreatedAt = new DateTime(2026, 1, 15, 9, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Томатный соус, моцарелла, острая пепперони",
                             DiameterCm = 30,
+                            ImageUrl = "/images/pepperoni.svg",
                             IsAvailable = true,
                             IsVegetarian = false,
                             Name = "Пепперони",
@@ -236,6 +242,7 @@ namespace PizzaApi.Data.Migrations.App
                             CreatedAt = new DateTime(2026, 1, 15, 9, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Моцарелла, дорблю, чеддер, пармезан",
                             DiameterCm = 30,
+                            ImageUrl = "/images/cheese.svg",
                             IsAvailable = true,
                             IsVegetarian = true,
                             Name = "Четыре сыра",
@@ -247,6 +254,7 @@ namespace PizzaApi.Data.Migrations.App
                             CreatedAt = new DateTime(2026, 1, 15, 9, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Ветчина, бекон, колбаса, говядина",
                             DiameterCm = 40,
+                            ImageUrl = "/images/meat.svg",
                             IsAvailable = true,
                             IsVegetarian = false,
                             Name = "Мясная",
@@ -258,6 +266,7 @@ namespace PizzaApi.Data.Migrations.App
                             CreatedAt = new DateTime(2026, 1, 15, 9, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Курица, ананас, моцарелла, соус",
                             DiameterCm = 35,
+                            ImageUrl = "/images/hawaiian.svg",
                             IsAvailable = true,
                             IsVegetarian = false,
                             Name = "Гавайская",
@@ -269,6 +278,7 @@ namespace PizzaApi.Data.Migrations.App
                             CreatedAt = new DateTime(2026, 1, 15, 9, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Перец, шампиньоны, оливки, томаты черри",
                             DiameterCm = 30,
+                            ImageUrl = "/images/veggie.svg",
                             IsAvailable = true,
                             IsVegetarian = true,
                             Name = "Овощная",
@@ -280,6 +290,7 @@ namespace PizzaApi.Data.Migrations.App
                             CreatedAt = new DateTime(2026, 1, 15, 9, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Острый соус, халапеньо, пепперони",
                             DiameterCm = 35,
+                            ImageUrl = "/images/diablo.svg",
                             IsAvailable = false,
                             IsVegetarian = false,
                             Name = "Дьябло",
@@ -291,6 +302,7 @@ namespace PizzaApi.Data.Migrations.App
                             CreatedAt = new DateTime(2026, 1, 15, 9, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Соус барбекю, курица, бекон, лук",
                             DiameterCm = 35,
+                            ImageUrl = "/images/bbq.svg",
                             IsAvailable = true,
                             IsVegetarian = false,
                             Name = "Барбекю",
@@ -302,6 +314,7 @@ namespace PizzaApi.Data.Migrations.App
                             CreatedAt = new DateTime(2026, 1, 15, 9, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Курица, салат, пармезан, соус цезарь",
                             DiameterCm = 30,
+                            ImageUrl = "/images/cheese.svg",
                             IsAvailable = true,
                             IsVegetarian = false,
                             Name = "Цезарь",
@@ -313,6 +326,7 @@ namespace PizzaApi.Data.Migrations.App
                             CreatedAt = new DateTime(2026, 1, 15, 9, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Шампиньоны, моцарелла, сливочный соус",
                             DiameterCm = 30,
+                            ImageUrl = "/images/mushroom.svg",
                             IsAvailable = true,
                             IsVegetarian = true,
                             Name = "Грибная",
@@ -324,6 +338,7 @@ namespace PizzaApi.Data.Migrations.App
                             CreatedAt = new DateTime(2026, 1, 15, 9, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Креветки, мидии, моцарелла, чеснок",
                             DiameterCm = 35,
+                            ImageUrl = "/images/sea.svg",
                             IsAvailable = true,
                             IsVegetarian = false,
                             Name = "Морская",
@@ -335,6 +350,7 @@ namespace PizzaApi.Data.Migrations.App
                             CreatedAt = new DateTime(2026, 1, 15, 9, 0, 0, 0, DateTimeKind.Utc),
                             Description = "Двойная пепперони, моцарелла",
                             DiameterCm = 40,
+                            ImageUrl = "/images/pepperoni-xl.svg",
                             IsAvailable = true,
                             IsVegetarian = false,
                             Name = "Пепперони XL",
