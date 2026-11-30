@@ -6,8 +6,6 @@ services:
     image: pizzadash-client
     ports:
       - "8080:80"
-    depends_on:
-      - api
 
   api:
     build:
@@ -15,6 +13,7 @@ services:
     image: pizzadash-api
     environment:
       ASPNETCORE_URLS: "http://+:8080"
+      ApplyMigrations: "true"
       ConnectionStrings__DefaultConnection: "Server=db,1433;Database=PizzaApiDb;User ID=sa;Password=PizzaDash2026!;Encrypt=False;TrustServerCertificate=True;MultipleActiveResultSets=True"
     ports:
       - "5000:8080"

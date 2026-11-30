@@ -61,6 +61,32 @@ builder.Services.AddScoped<IOrderService, OrderService>();
 
 var app = builder.Build();
 
+// При запуске в контейнере структура БД создаётся миграциями EF Core.
+// Локально при разработке миграции применяются вручную, поэтому флаг выключен.
+if (app.Configuration.GetValue<bool>("ApplyMigrations"))
+{
+    using var scope = app.Services.CreateScope();
+    var appDb = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    var authDb = scope.ServiceProvider.GetRequiredService<AuthDbContext>();
+
+    // SQL Server в контейнере поднимается дольше API — пробуем подключиться несколько раз.
+    for (var attempt = 1; attempt <= 15; attempt++)
+    {
+        try
+        {
+            appDb.Database.Migrate();
+            authDb.Database.Migrate();
+            app.Logger.LogInformation("Миграции применены (попытка {Attempt}).", attempt);
+            break;
+        }
+        catch (Exception ex) when (attempt < 15)
+        {
+            app.Logger.LogWarning("База данных недоступна (попытка {Attempt}): {Message}", attempt, ex.Message);
+            Thread.Sleep(TimeSpan.FromSeconds(4));
+        }
+    }
+}
+
 app.UseExceptionHandler();
 app.UseCors();
 
