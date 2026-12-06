@@ -53,12 +53,18 @@ export function CartProvider({ children }) {
 
   const clear = () => setItems([]);
 
+  // сколько обычных пицц (не из конструктора) этого вида уже в корзине
+  const countOf = (pizzaId) =>
+    items
+      .filter((item) => item.pizzaId === pizzaId && !item.ingredientIds)
+      .reduce((sum, item) => sum + item.quantity, 0);
+
   const total = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
   const count = items.reduce((sum, item) => sum + item.quantity, 0);
 
   return (
     <CartContext.Provider
-      value={{ items, addItem, addCustom, removeItem, updateQuantity, clear, total, count }}
+      value={{ items, addItem, addCustom, removeItem, updateQuantity, clear, total, count, countOf }}
     >
       {children}
     </CartContext.Provider>

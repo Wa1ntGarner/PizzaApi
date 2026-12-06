@@ -10,7 +10,7 @@ export default function PizzaDetailPage() {
   const [pizza, setPizza] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-  const { addItem } = useCart();
+  const { addItem, countOf } = useCart();
   const { isFavorite, toggleFavorite } = useFavorites();
   const { notify } = useToast();
 
@@ -54,7 +54,19 @@ export default function PizzaDetailPage() {
       <p>Диаметр: {pizza.diameterCm} см</p>
       {pizza.isVegetarian && <p>🌱 Вегетарианская</p>}
       <div className="card-actions">
-        <button onClick={() => { addItem(pizza); notify(`«${pizza.name}» добавлена в корзину`); }}>В корзину</button>
+        <button
+          className={countOf(pizza.id) > 0 ? 'in-cart' : ''}
+          onClick={() => {
+            addItem(pizza);
+            notify(
+              countOf(pizza.id) > 0
+                ? `Ещё одна «${pizza.name}» — всего в корзине ${countOf(pizza.id) + 1}`
+                : `«${pizza.name}» добавлена в корзину`
+            );
+          }}
+        >
+          {countOf(pizza.id) > 0 ? `✓ В корзине · ${countOf(pizza.id)}` : 'В корзину'}
+        </button>
         <button onClick={() => toggleFavorite(pizza)}>
           {isFavorite(pizza.id) ? '❤️ В избранном' : '🤍 В избранное'}
         </button>

@@ -5,13 +5,18 @@ import { useToast } from '../context/ToastContext';
 
 export default function PizzaCard({ pizza }) {
   const { isFavorite, toggleFavorite } = useFavorites();
-  const { addItem } = useCart();
+  const { addItem, countOf } = useCart();
   const { notify } = useToast();
   const favorite = isFavorite(pizza.id);
+  const inCart = countOf(pizza.id);
 
   const handleAdd = () => {
     addItem(pizza);
-    notify(`«${pizza.name}» добавлена в корзину`);
+    notify(
+      inCart > 0
+        ? `Ещё одна «${pizza.name}» — всего в корзине ${inCart + 1}`
+        : `«${pizza.name}» добавлена в корзину`
+    );
   };
 
   return (
@@ -31,7 +36,9 @@ export default function PizzaCard({ pizza }) {
         <button onClick={() => toggleFavorite(pizza)}>
           {favorite ? '❤️ В избранном' : '🤍 В избранное'}
         </button>
-        <button onClick={handleAdd}>В корзину</button>
+        <button className={inCart > 0 ? 'in-cart' : ''} onClick={handleAdd}>
+          {inCart > 0 ? `✓ В корзине · ${inCart}` : 'В корзину'}
+        </button>
       </div>
     </article>
   );

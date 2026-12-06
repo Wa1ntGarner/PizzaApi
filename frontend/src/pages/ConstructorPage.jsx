@@ -5,7 +5,12 @@ import { useCart } from '../context/CartContext';
 import { useToast } from '../context/ToastContext';
 
 // На пицце показываем по пять кусочков каждого ингредиента.
-const PIECES_PER_INGREDIENT = 5;
+const PIECES_PER_INGREDIENT = 7;
+
+// Кусочки раскладываются по эллипсу внутри бортика: 19 % по ширине и 25 % по высоте.
+// Так начинка гарантированно не выходит за борт пиццы.
+const TOPPING_RX = 19;
+const TOPPING_RY = 25;
 
 function pieceSpots(ingredientIndex) {
   const spots = [];
@@ -13,8 +18,11 @@ function pieceSpots(ingredientIndex) {
     // золотой угол разносит кусочки по всей пицце, а не в одну точку
     const seed = ingredientIndex * 53 + piece * 7 + 3;
     const angle = (seed * 137.508 * Math.PI) / 180;
-    const radius = 6 + ((seed * 29) % 21);
-    spots.push([50 + radius * Math.cos(angle), 50 + radius * Math.sin(angle) * 0.8]);
+    const scale = 0.35 + ((seed * 29) % 65) / 100;
+    spots.push([
+      50 + TOPPING_RX * scale * Math.cos(angle),
+      50 + TOPPING_RY * scale * Math.sin(angle),
+    ]);
   }
   return spots;
 }
@@ -109,6 +117,7 @@ export default function ConstructorPage() {
               {base?.imageUrl && (
                 <img className="constructor-base" src={base.imageUrl} alt={base.name} />
               )}
+              <div className="constructor-boundary" aria-hidden="true" />
               <div className="constructor-toppings">
                 {selected.flatMap((ingredient, ingredientIndex) =>
                   pieceSpots(ingredientIndex).map(([left, top], pieceIndex) => (

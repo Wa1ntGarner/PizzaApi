@@ -711,3 +711,22 @@ form input {
     transform: translateY(0) scale(1);
   }
 }
+/* кнопка «В корзине» */
+button.in-cart {
+  background: #2e7d32;
+  border-color: #2e7d32;
+  color: #fff;
+}
+
+/* граница начинки в конструкторе: начинка не выходит за бортик */
+.constructor-boundary {
+  position: absolute;
+  left: 29%;
+  top: 17%;
+  width: 42%;
+  height: 66%;
+  border: 2px dashed rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+  pointer-events: none;
+  box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.25);
+}

@@ -21,7 +21,7 @@ export default function MenuPage() {
   const [maxPrice, setMaxPrice] = useState('');
   const [showFavorites, setShowFavorites] = useState(false);
   const { favorites } = useFavorites();
-  const { addItem } = useCart();
+  const { addItem, countOf } = useCart();
   const { notify } = useToast();
 
   useEffect(() => {
@@ -102,12 +102,19 @@ export default function MenuPage() {
                 <div className="hero-actions">
                   <strong>{best.pizza.price} ₽</strong>
                   <button
+                    className={countOf(best.pizza.id) > 0 ? 'in-cart' : ''}
                     onClick={() => {
                       addItem(best.pizza);
-                      notify(`«${best.pizza.name}» добавлена в корзину`);
+                      notify(
+                        countOf(best.pizza.id) > 0
+                          ? `Ещё одна «${best.pizza.name}» — всего в корзине ${countOf(best.pizza.id) + 1}`
+                          : `«${best.pizza.name}» добавлена в корзину`
+                      );
                     }}
                   >
-                    В корзину
+                    {countOf(best.pizza.id) > 0
+                      ? `✓ В корзине · ${countOf(best.pizza.id)}`
+                      : 'В корзину'}
                   </button>
                   <Link to={`/pizzas/${best.pizza.id}`}>Подробнее</Link>
                 </div>
