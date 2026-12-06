@@ -29,9 +29,19 @@ export function CartProvider({ children }) {
     });
   };
 
+  // Ключ своей пиццы: одинаковый набор ингредиентов на одной основе — одна позиция.
+  const customKey = (pizzaId, ingredientIds) =>
+    `custom-${pizzaId}-${[...ingredientIds].sort((a, b) => a - b).join('-')}`;
+
+  // Сколько таких же своих пицц уже в корзине.
+  const countCustom = (pizzaId, ingredientIds) => {
+    const item = items.find((entry) => entry.key === customKey(pizzaId, ingredientIds));
+    return item ? item.quantity : 0;
+  };
+
   // Своя пицца из конструктора: цена уже посчитана с ингредиентами.
   const addCustom = ({ pizzaId, name, price, ingredientIds, imageUrl }) => {
-    const key = `custom-${pizzaId}-${[...ingredientIds].sort((a, b) => a - b).join('-')}`;
+    const key = customKey(pizzaId, ingredientIds);
     setItems((prev) => {
       const existing = prev.find((item) => item.key === key);
       if (existing) {
@@ -64,7 +74,7 @@ export function CartProvider({ children }) {
 
   return (
     <CartContext.Provider
-      value={{ items, addItem, addCustom, removeItem, updateQuantity, clear, total, count, countOf }}
+      value={{ items, addItem, addCustom, countOf, countCustom, removeItem, updateQuantity, clear, total, count }}
     >
       {children}
     </CartContext.Provider>

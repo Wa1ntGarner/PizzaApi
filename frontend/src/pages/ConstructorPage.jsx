@@ -34,7 +34,7 @@ export default function ConstructorPage() {
   const [selected, setSelected] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-  const { addCustom } = useCart();
+  const { addCustom, countCustom } = useCart();
   const { notify } = useToast();
 
   useEffect(() => {
@@ -80,6 +80,8 @@ export default function ConstructorPage() {
 
   const ingredientsPrice = selected.reduce((sum, item) => sum + item.price, 0);
   const totalPrice = (base ? base.price : 0) + ingredientsPrice;
+  const ingredientIds = selected.map((item) => item.id);
+  const inCart = base ? countCustom(base.id, ingredientIds) : 0;
 
   const addToCart = () => {
     if (!base) return;
@@ -96,7 +98,11 @@ export default function ConstructorPage() {
       imageUrl: base.imageUrl,
     });
 
-    notify(`Своя пицца добавлена в корзину за ${totalPrice} ₽`);
+    notify(
+      inCart > 0
+        ? `Ещё одна такая пицца — всего в корзине ${inCart + 1}, ${totalPrice} ₽`
+        : `Своя пицца добавлена в корзину за ${totalPrice} ₽`
+    );
   };
 
   return (
@@ -155,8 +161,12 @@ export default function ConstructorPage() {
                 <span>Итого</span>
                 <strong>{totalPrice} ₽</strong>
               </div>
-              <button onClick={addToCart} disabled={!base}>
-                В корзину
+              <button
+                className={inCart > 0 ? 'in-cart' : ''}
+                onClick={addToCart}
+                disabled={!base}
+              >
+                {inCart > 0 ? `✓ В корзине · ${inCart}` : 'В корзину'}
               </button>
             </div>
           </section>
