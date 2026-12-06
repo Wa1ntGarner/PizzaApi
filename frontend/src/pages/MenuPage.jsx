@@ -6,6 +6,7 @@ import PizzaFilters from '../components/PizzaFilters';
 import PizzaList from '../components/PizzaList';
 import { useFavorites } from '../context/FavoritesContext';
 import { useCart } from '../context/CartContext';
+import { useToast } from '../context/ToastContext';
 
 export default function MenuPage() {
   const [pizzas, setPizzas] = useState([]);
@@ -21,6 +22,7 @@ export default function MenuPage() {
   const [showFavorites, setShowFavorites] = useState(false);
   const { favorites } = useFavorites();
   const { addItem } = useCart();
+  const { notify } = useToast();
 
   useEffect(() => {
     let cancelled = false;
@@ -99,7 +101,14 @@ export default function MenuPage() {
                 </p>
                 <div className="hero-actions">
                   <strong>{best.pizza.price} ₽</strong>
-                  <button onClick={() => addItem(best.pizza)}>В корзину</button>
+                  <button
+                    onClick={() => {
+                      addItem(best.pizza);
+                      notify(`«${best.pizza.name}» добавлена в корзину`);
+                    }}
+                  >
+                    В корзину
+                  </button>
                   <Link to={`/pizzas/${best.pizza.id}`}>Подробнее</Link>
                 </div>
               </div>

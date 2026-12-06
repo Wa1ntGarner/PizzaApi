@@ -3,10 +3,12 @@ import { Link } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
 import { api } from '../api/client';
+import { useToast } from '../context/ToastContext';
 
 export default function CartPage() {
   const { items, updateQuantity, removeItem, clear, total } = useCart();
   const { user } = useAuth();
+  const { notify } = useToast();
   const [form, setForm] = useState({ customerName: '', customerPhone: '', address: '' });
   const [status, setStatus] = useState('');
   const [error, setError] = useState('');
@@ -46,9 +48,11 @@ export default function CartPage() {
         })),
       });
       setStatus(`Заказ №${order.id} оформлен! Итого: ${order.totalPrice} ₽.`);
+      notify(`Заказ №${order.id} оформлен на сумму ${order.totalPrice} ₽`);
       clear();
     } catch (err) {
       setError(err.message);
+      notify(err.message, 'error');
     }
   };
 

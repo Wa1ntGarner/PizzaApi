@@ -1,11 +1,18 @@
 import { Link } from 'react-router-dom';
 import { useFavorites } from '../context/FavoritesContext';
 import { useCart } from '../context/CartContext';
+import { useToast } from '../context/ToastContext';
 
 export default function PizzaCard({ pizza }) {
   const { isFavorite, toggleFavorite } = useFavorites();
   const { addItem } = useCart();
+  const { notify } = useToast();
   const favorite = isFavorite(pizza.id);
+
+  const handleAdd = () => {
+    addItem(pizza);
+    notify(`«${pizza.name}» добавлена в корзину`);
+  };
 
   return (
     <article className="card">
@@ -24,7 +31,7 @@ export default function PizzaCard({ pizza }) {
         <button onClick={() => toggleFavorite(pizza)}>
           {favorite ? '❤️ В избранном' : '🤍 В избранное'}
         </button>
-        <button onClick={() => addItem(pizza)}>В корзину</button>
+        <button onClick={handleAdd}>В корзину</button>
       </div>
     </article>
   );

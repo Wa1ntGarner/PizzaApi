@@ -2,12 +2,22 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../api/client';
 import { useCart } from '../context/CartContext';
+import { useToast } from '../context/ToastContext';
 
-// Позиции ингредиентов на «пицце» в конструкторе (проценты от размера картинки).
-const SPOTS = [
-  [50, 32], [66, 42], [72, 58], [58, 68], [40, 70], [28, 58], [30, 42], [44, 50],
-  [56, 40], [64, 52], [50, 60], [38, 36], [62, 66], [34, 50], [48, 24], [70, 30],
-];
+// На пицце показываем по пять кусочков каждого ингредиента.
+const PIECES_PER_INGREDIENT = 5;
+
+function pieceSpots(ingredientIndex) {
+  const spots = [];
+  for (let piece = 0; piece < PIECES_PER_INGREDIENT; piece += 1) {
+    // золотой угол разносит кусочки по всей пицце, а не в одну точку
+    const seed = ingredientIndex * 53 + piece * 7 + 3;
+    const angle = (seed * 137.508 * Math.PI) / 180;
+    const radius = 6 + ((seed * 29) % 21);
+    spots.push([50 + radius * Math.cos(angle), 50 + radius * Math.sin(angle) * 0.8]);
+  }
+  return spots;
+}
 
 export default function ConstructorPage() {
   const [pizzas, setPizzas] = useState([]);
@@ -16,8 +26,8 @@ export default function ConstructorPage() {
   const [selected, setSelected] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-  const [message, setMessage] = useState('');
   const { addCustom } = useCart();
+  const { notify } = useToast();
 
   useEffect(() => {
     let cancelled = false;
@@ -53,7 +63,6 @@ export default function ConstructorPage() {
   }, [ingredients]);
 
   const toggle = (ingredient) => {
-    setMessage('');
     setSelected((prev) =>
       prev.some((item) => item.id === ingredient.id)
         ? prev.filter((item) => item.id !== ingredient.id)
@@ -79,7 +88,7 @@ export default function ConstructorPage() {
       imageUrl: base.imageUrl,
     });
 
-    setMessage(`«${name}» добавлена в корзину за ${totalPrice} ₽`);
+    notify(`Своя пицца добавлена в корзину за ${totalPrice} ₽`);
   };
 
   return (
@@ -101,19 +110,22 @@ export default function ConstructorPage() {
                 <img className="constructor-base" src={base.imageUrl} alt={base.name} />
               )}
               <div className="constructor-toppings">
-                {selected.map((ingredient, index) => {
-                  const [left, top] = SPOTS[index % SPOTS.length];
-                  return (
+                {selected.flatMap((ingredient, ingredientIndex) =>
+                  pieceSpots(ingredientIndex).map(([left, top], pieceIndex) => (
                     <span
-                      key={ingredient.id}
+                      key={`${ingredient.id}-${pieceIndex}`}
                       className="constructor-topping"
-                      style={{ left: `${left}%`, top: `${top}%`, animationDelay: `${index * 30}ms` }}
+                      style={{
+                        left: `${left}%`,
+                        top: `${top}%`,
+                        animationDelay: `${ingredientIndex * 40 + pieceIndex * 45}ms`,
+                      }}
                       title={`${ingredient.name} +${ingredient.price} ₽`}
                     >
                       {ingredient.emoji}
                     </span>
-                  );
-                })}
+                  ))
+                )}
               </div>
             </div>
 
@@ -137,7 +149,6 @@ export default function ConstructorPage() {
               <button onClick={addToCart} disabled={!base}>
                 В корзину
               </button>
-              {message && <p className="success">{message}</p>}
             </div>
           </section>
 

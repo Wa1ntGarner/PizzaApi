@@ -3,6 +3,7 @@ import { useParams, Link } from 'react-router-dom';
 import { api } from '../api/client';
 import { useCart } from '../context/CartContext';
 import { useFavorites } from '../context/FavoritesContext';
+import { useToast } from '../context/ToastContext';
 
 export default function PizzaDetailPage() {
   const { id } = useParams();
@@ -11,6 +12,7 @@ export default function PizzaDetailPage() {
   const [error, setError] = useState('');
   const { addItem } = useCart();
   const { isFavorite, toggleFavorite } = useFavorites();
+  const { notify } = useToast();
 
   useEffect(() => {
     let cancelled = false;
@@ -52,7 +54,7 @@ export default function PizzaDetailPage() {
       <p>Диаметр: {pizza.diameterCm} см</p>
       {pizza.isVegetarian && <p>🌱 Вегетарианская</p>}
       <div className="card-actions">
-        <button onClick={() => addItem(pizza)}>В корзину</button>
+        <button onClick={() => { addItem(pizza); notify(`«${pizza.name}» добавлена в корзину`); }}>В корзину</button>
         <button onClick={() => toggleFavorite(pizza)}>
           {isFavorite(pizza.id) ? '❤️ В избранном' : '🤍 В избранное'}
         </button>
