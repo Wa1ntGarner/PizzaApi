@@ -7,6 +7,26 @@ import { useToast } from '../context/ToastContext';
 // На пицце показываем по пять кусочков каждого ингредиента.
 const PIECES_PER_INGREDIENT = 7;
 
+// В конструкторе всегда рисуем иллюстрацию, а не фотографию из меню.
+const ART = {
+  'Маргарита': 'margarita',
+  'Пепперони': 'pepperoni',
+  'Четыре сыра': 'cheese',
+  'Мясная': 'meat',
+  'Гавайская': 'hawaiian',
+  'Овощная': 'veggie',
+  'Дьябло': 'diablo',
+  'Барбекю': 'bbq',
+  'Цезарь': 'cheese',
+  'Грибная': 'mushroom',
+  'Морская': 'sea',
+  'Пепперони XL': 'pepperoni-xl',
+  'Кальцоне': 'calzone',
+};
+
+const artFor = (pizza) =>
+  pizza && ART[pizza.name] ? `/images/${ART[pizza.name]}.svg` : '/images/pizza.svg';
+
 // Кусочки раскладываются по эллипсу внутри бортика: 19 % по ширине и 25 % по высоте.
 // Так начинка гарантированно не выходит за борт пиццы.
 const TOPPING_RX = 19;
@@ -95,7 +115,7 @@ export default function ConstructorPage() {
       name,
       price: totalPrice,
       ingredientIds: selected.map((item) => item.id),
-      imageUrl: base.imageUrl,
+      imageUrl: artFor(base),
     });
 
     notify(
@@ -120,8 +140,8 @@ export default function ConstructorPage() {
         <div className="constructor">
           <section className="constructor-visual">
             <div className="constructor-canvas">
-              {base?.imageUrl && (
-                <img className="constructor-base" src={base.imageUrl} alt={base.name} />
+              {base && (
+                <img className="constructor-base" src={artFor(base)} alt={base.name} />
               )}
               <div className="constructor-boundary" aria-hidden="true" />
               <div className="constructor-toppings">
