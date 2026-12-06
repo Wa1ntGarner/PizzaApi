@@ -72,7 +72,6 @@ export default function Layout() {
           <span>{settings.email}</span>
           <span>{settings.instagram}</span>
         </div>
-        <div className="footer-bottom">PizzaDash API — учебный проект</div>
       </footer>
     </div>
   );
