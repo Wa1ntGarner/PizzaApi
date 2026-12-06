@@ -22,6 +22,10 @@ public class PizzaDto
     public bool IsAvailable { get; set; }
 
     public string? ImageUrl { get; set; }
+
+    public int WeightGrams { get; set; }
+
+    public bool IsSpicy { get; set; }
 }
 
 /// <summary>
@@ -44,6 +48,11 @@ public class CreatePizzaRequest
 
     [MaxLength(300, ErrorMessage = "Адрес изображения не должен превышать 300 символов.")]
     public string? ImageUrl { get; set; }
+
+    [Range(200, 3000, ErrorMessage = "Вес пиццы должен быть от 200 до 3000 грамм.")]
+    public int WeightGrams { get; set; }
+
+    public bool IsSpicy { get; set; }
 }
 
 /// <summary>
@@ -68,4 +77,9 @@ public class UpdatePizzaRequest
 
     [MaxLength(300, ErrorMessage = "Адрес изображения не должен превышать 300 символов.")]
     public string? ImageUrl { get; set; }
+
+    [Range(200, 3000, ErrorMessage = "Вес пиццы должен быть от 200 до 3000 грамм.")]
+    public int WeightGrams { get; set; }
+
+    public bool IsSpicy { get; set; }
 }

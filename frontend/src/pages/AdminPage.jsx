@@ -18,6 +18,7 @@ const STATUS_LABELS = {
 const TABS = [
   { id: 'pizzas', label: 'Пиццы' },
   { id: 'orders', label: 'Заказы' },
+  { id: 'images', label: 'Изображения' },
   { id: 'ingredients', label: 'Ингредиенты' },
   { id: 'promotions', label: 'Акции' },
   { id: 'settings', label: 'Настройки' },
@@ -63,6 +64,8 @@ export default function AdminPage() {
   const [promotionForm, setPromotionForm] = useState(null);
   const [settingsForm, setSettingsForm] = useState(settings);
   const [tabMessage, setTabMessage] = useState('');
+  const [imageDrafts, setImageDrafts] = useState({});
+  const [uploadingId, setUploadingId] = useState(null);
 
   const loadPizzas = () => {
     setLoading(true);
@@ -163,6 +166,45 @@ export default function AdminPage() {
       loadOrders();
     } catch (err) {
       window.alert(err.message);
+    }
+  };
+
+  // ---- изображения ----
+  const savePizzaImage = async (pizza, imageUrl) => {
+    try {
+      await api.updatePizza(pizza.id, {
+        name: pizza.name,
+        description: pizza.description,
+        price: pizza.price,
+        diameterCm: pizza.diameterCm,
+        isVegetarian: pizza.isVegetarian,
+        isAvailable: pizza.isAvailable,
+        imageUrl,
+        weightGrams: pizza.weightGrams || 500,
+        isSpicy: pizza.isSpicy || false,
+      });
+      setImageDrafts((prev) => {
+        const next = { ...prev };
+        delete next[pizza.id];
+        return next;
+      });
+      setTabMessage(`Картинка «${pizza.name}» обновлена`);
+      loadPizzas();
+    } catch (err) {
+      window.alert(err.message);
+    }
+  };
+
+  const uploadPizzaImage = async (pizza, file) => {
+    if (!file) return;
+    setUploadingId(pizza.id);
+    try {
+      const result = await api.uploadImage(file);
+      await savePizzaImage(pizza, result.url);
+    } catch (err) {
+      window.alert(err.message);
+    } finally {
+      setUploadingId(null);
     }
   };
 
@@ -558,6 +600,52 @@ export default function AdminPage() {
                 </div>
               </article>
             ))}
+          </div>
+        </section>
+      )}
+
+      {tab === 'images' && (
+        <section>
+          <h2>Изображения пицц</h2>
+          <p className="hint">
+            Можно загрузить свой файл (JPG, PNG, WEBP, SVG до 5 МБ) или вставить ссылку на картинку.
+            Изменения сразу видны в меню.
+          </p>
+
+          <div className="image-grid">
+            {pizzas.map((pizza) => {
+              const draft = imageDrafts[pizza.id] ?? pizza.imageUrl ?? '';
+              return (
+                <article key={pizza.id} className="image-card">
+                  <div className="image-preview">
+                    <img src={pizza.imageUrl || '/images/pizza.svg'} alt={pizza.name} />
+                    {uploadingId === pizza.id && <span className="image-loading">Загрузка…</span>}
+                  </div>
+                  <h3>{pizza.name}</h3>
+
+                  <label className="upload-button">
+                    {uploadingId === pizza.id ? 'Загружаем…' : 'Загрузить файл'}
+                    <input
+                      type="file"
+                      accept="image/*"
+                      disabled={uploadingId === pizza.id}
+                      onChange={(event) => uploadPizzaImage(pizza, event.target.files?.[0])}
+                    />
+                  </label>
+
+                  <div className="image-url-row">
+                    <input
+                      placeholder="https://… или /images/pizza.svg"
+                      value={draft}
+                      onChange={(event) =>
+                        setImageDrafts((prev) => ({ ...prev, [pizza.id]: event.target.value }))
+                      }
+                    />
+                    <button onClick={() => savePizzaImage(pizza, draft)}>Сохранить</button>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </section>
       )}

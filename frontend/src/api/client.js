@@ -86,6 +86,22 @@ export const api = {
     request(`/promotions/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
   deletePromotion: (id) => request(`/promotions/${id}`, { method: 'DELETE' }),
 
+  // Загрузка картинки (файл) — возвращает { url }
+  uploadImage: async (file) => {
+    const form = new FormData();
+    form.append('file', file);
+    const response = await fetch(`${API_BASE}/uploads`, {
+      method: 'POST',
+      credentials: 'include',
+      body: form,
+    });
+    const data = await response.json().catch(() => null);
+    if (!response.ok) {
+      throw new Error((data && data.message) || `Не удалось загрузить файл (${response.status})`);
+    }
+    return data;
+  },
+
   // Подборки
   getPopular: (count = 4) => request(`/pizzas/popular?count=${count}`),
   getBestOfMonth: () => request('/pizzas/best-of-month'),

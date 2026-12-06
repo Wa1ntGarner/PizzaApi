@@ -8,6 +8,8 @@ export default function PizzaForm({ pizza, onSaved, onCancel }) {
     price: pizza?.price ?? '',
     diameterCm: pizza?.diameterCm ?? 30,
     isVegetarian: pizza?.isVegetarian ?? false,
+    weightGrams: pizza?.weightGrams ?? 500,
+    isSpicy: pizza?.isSpicy ?? false,
     isAvailable: pizza?.isAvailable ?? true,
     imageUrl: pizza?.imageUrl || '',
   });
@@ -27,6 +29,7 @@ export default function PizzaForm({ pizza, onSaved, onCancel }) {
       ...form,
       price: Number(form.price),
       diameterCm: Number(form.diameterCm),
+      weightGrams: Number(form.weightGrams),
     };
 
     try {
@@ -67,11 +70,39 @@ export default function PizzaForm({ pizza, onSaved, onCancel }) {
         <input type="checkbox" checked={form.isVegetarian} onChange={update('isVegetarian')} />{' '}
         Вегетарианская
       </label>
+      <label>
+        <input type="checkbox" checked={form.isSpicy} onChange={update('isSpicy')} /> Острая
+      </label>
       <input
-        placeholder="Адрес изображения (/images/margarita.svg)"
+        type="number"
+        placeholder="Вес (г)"
+        min="200"
+        max="3000"
+        value={form.weightGrams}
+        onChange={update('weightGrams')}
+      />
+      <input
+        placeholder="Адрес изображения (/images/margarita.svg или https://…)"
         value={form.imageUrl}
         onChange={update('imageUrl')}
       />
+      <label className="upload-button">
+        Загрузить файл с компьютера
+        <input
+          type="file"
+          accept="image/*"
+          onChange={async (event) => {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            try {
+              const result = await api.uploadImage(file);
+              setForm((prev) => ({ ...prev, imageUrl: result.url }));
+            } catch (err) {
+              setError(err.message);
+            }
+          }}
+        />
+      </label>
       {pizza && (
         <label>
           <input type="checkbox" checked={form.isAvailable} onChange={update('isAvailable')} />{' '}

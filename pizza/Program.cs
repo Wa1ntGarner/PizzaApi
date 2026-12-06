@@ -109,6 +109,9 @@ if (app.Configuration.GetValue<bool>("ApplyMigrations"))
     }
 }
 
+// загруженные картинки пицц лежат в wwwroot/uploads и отдаются статикой
+app.UseStaticFiles();
+
 app.UseExceptionHandler();
 app.UseCors("ReactClient");
 

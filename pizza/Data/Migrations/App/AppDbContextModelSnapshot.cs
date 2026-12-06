@@ -360,6 +360,9 @@ namespace PizzaApi.Data.Migrations.App
                     b.Property<bool>("IsAvailable")
                         .HasColumnType("bit");
 
+                    b.Property<bool>("IsSpicy")
+                        .HasColumnType("bit");
+
                     b.Property<bool>("IsVegetarian")
                         .HasColumnType("bit");
 
@@ -371,6 +374,9 @@ namespace PizzaApi.Data.Migrations.App
                     b.Property<decimal>("Price")
                         .HasPrecision(9, 2)
                         .HasColumnType("decimal(9,2)");
+
+                    b.Property<int>("WeightGrams")
+                        .HasColumnType("int");
 
                     b.HasKey("Id");
 
@@ -388,9 +394,11 @@ namespace PizzaApi.Data.Migrations.App
                             DiameterCm = 30,
                             ImageUrl = "/images/margarita.svg",
                             IsAvailable = true,
+                            IsSpicy = false,
                             IsVegetarian = true,
                             Name = "Маргарита",
-                            Price = 450m
+                            Price = 450m,
+                            WeightGrams = 520
                         },
                         new
                         {
@@ -400,9 +408,11 @@ namespace PizzaApi.Data.Migrations.App
                             DiameterCm = 30,
                             ImageUrl = "/images/pepperoni.svg",
                             IsAvailable = true,
+                            IsSpicy = true,
                             IsVegetarian = false,
                             Name = "Пепперони",
-                            Price = 590m
+                            Price = 590m,
+                            WeightGrams = 620
                         },
                         new
                         {
@@ -412,9 +422,11 @@ namespace PizzaApi.Data.Migrations.App
                             DiameterCm = 30,
                             ImageUrl = "/images/cheese.svg",
                             IsAvailable = true,
+                            IsSpicy = false,
                             IsVegetarian = true,
                             Name = "Четыре сыра",
-                            Price = 620m
+                            Price = 620m,
+                            WeightGrams = 680
                         },
                         new
                         {
@@ -424,9 +436,11 @@ namespace PizzaApi.Data.Migrations.App
                             DiameterCm = 40,
                             ImageUrl = "/images/meat.svg",
                             IsAvailable = true,
+                            IsSpicy = false,
                             IsVegetarian = false,
                             Name = "Мясная",
-                            Price = 720m
+                            Price = 720m,
+                            WeightGrams = 750
                         },
                         new
                         {
@@ -436,9 +450,11 @@ namespace PizzaApi.Data.Migrations.App
                             DiameterCm = 35,
                             ImageUrl = "/images/hawaiian.svg",
                             IsAvailable = true,
+                            IsSpicy = false,
                             IsVegetarian = false,
                             Name = "Гавайская",
-                            Price = 640m
+                            Price = 640m,
+                            WeightGrams = 640
                         },
                         new
                         {
@@ -448,9 +464,11 @@ namespace PizzaApi.Data.Migrations.App
                             DiameterCm = 30,
                             ImageUrl = "/images/veggie.svg",
                             IsAvailable = true,
+                            IsSpicy = false,
                             IsVegetarian = true,
                             Name = "Овощная",
-                            Price = 560m
+                            Price = 560m,
+                            WeightGrams = 560
                         },
                         new
                         {
@@ -460,9 +478,11 @@ namespace PizzaApi.Data.Migrations.App
                             DiameterCm = 35,
                             ImageUrl = "/images/diablo.svg",
                             IsAvailable = false,
+                            IsSpicy = true,
                             IsVegetarian = false,
                             Name = "Дьябло",
-                            Price = 680m
+                            Price = 680m,
+                            WeightGrams = 610
                         },
                         new
                         {
@@ -472,9 +492,11 @@ namespace PizzaApi.Data.Migrations.App
                             DiameterCm = 35,
                             ImageUrl = "/images/bbq.svg",
                             IsAvailable = true,
+                            IsSpicy = false,
                             IsVegetarian = false,
                             Name = "Барбекю",
-                            Price = 690m
+                            Price = 690m,
+                            WeightGrams = 700
                         },
                         new
                         {
@@ -484,9 +506,11 @@ namespace PizzaApi.Data.Migrations.App
                             DiameterCm = 30,
                             ImageUrl = "/images/cheese.svg",
                             IsAvailable = true,
+                            IsSpicy = false,
                             IsVegetarian = false,
                             Name = "Цезарь",
-                            Price = 660m
+                            Price = 660m,
+                            WeightGrams = 590
                         },
                         new
                         {
@@ -496,9 +520,11 @@ namespace PizzaApi.Data.Migrations.App
                             DiameterCm = 30,
                             ImageUrl = "/images/mushroom.svg",
                             IsAvailable = true,
+                            IsSpicy = false,
                             IsVegetarian = true,
                             Name = "Грибная",
-                            Price = 580m
+                            Price = 580m,
+                            WeightGrams = 550
                         },
                         new
                         {
@@ -508,9 +534,11 @@ namespace PizzaApi.Data.Migrations.App
                             DiameterCm = 35,
                             ImageUrl = "/images/sea.svg",
                             IsAvailable = true,
+                            IsSpicy = false,
                             IsVegetarian = false,
                             Name = "Морская",
-                            Price = 850m
+                            Price = 850m,
+                            WeightGrams = 630
                         },
                         new
                         {
@@ -520,9 +548,11 @@ namespace PizzaApi.Data.Migrations.App
                             DiameterCm = 40,
                             ImageUrl = "/images/pepperoni-xl.svg",
                             IsAvailable = true,
+                            IsSpicy = true,
                             IsVegetarian = false,
                             Name = "Пепперони XL",
-                            Price = 790m
+                            Price = 790m,
+                            WeightGrams = 900
                         });
                 });
 

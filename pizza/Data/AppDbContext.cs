@@ -116,6 +116,8 @@ public class AppDbContext : DbContext
                 IsVegetarian = true,
                 IsAvailable = true,
                 ImageUrl = "/images/margarita.svg",
+                WeightGrams = 520,
+                IsSpicy = false,
 
                 CreatedAt = createdAt
             },
@@ -129,6 +131,8 @@ public class AppDbContext : DbContext
                 IsVegetarian = false,
                 IsAvailable = true,
                 ImageUrl = "/images/pepperoni.svg",
+                WeightGrams = 620,
+                IsSpicy = true,
 
                 CreatedAt = createdAt
             },
@@ -142,6 +146,8 @@ public class AppDbContext : DbContext
                 IsVegetarian = true,
                 IsAvailable = true,
                 ImageUrl = "/images/cheese.svg",
+                WeightGrams = 680,
+                IsSpicy = false,
 
                 CreatedAt = createdAt
             },
@@ -155,6 +161,8 @@ public class AppDbContext : DbContext
                 IsVegetarian = false,
                 IsAvailable = true,
                 ImageUrl = "/images/meat.svg",
+                WeightGrams = 750,
+                IsSpicy = false,
 
                 CreatedAt = createdAt
             },
@@ -168,6 +176,8 @@ public class AppDbContext : DbContext
                 IsVegetarian = false,
                 IsAvailable = true,
                 ImageUrl = "/images/hawaiian.svg",
+                WeightGrams = 640,
+                IsSpicy = false,
 
                 CreatedAt = createdAt
             },
@@ -181,6 +191,8 @@ public class AppDbContext : DbContext
                 IsVegetarian = true,
                 IsAvailable = true,
                 ImageUrl = "/images/veggie.svg",
+                WeightGrams = 560,
+                IsSpicy = false,
 
                 CreatedAt = createdAt
             },
@@ -194,6 +206,8 @@ public class AppDbContext : DbContext
                 IsVegetarian = false,
                 IsAvailable = false,
                 ImageUrl = "/images/diablo.svg",
+                WeightGrams = 610,
+                IsSpicy = true,
 
                 CreatedAt = createdAt
             },
@@ -207,6 +221,8 @@ public class AppDbContext : DbContext
                 IsVegetarian = false,
                 IsAvailable = true,
                 ImageUrl = "/images/bbq.svg",
+                WeightGrams = 700,
+                IsSpicy = false,
 
                 CreatedAt = createdAt
             },
@@ -220,6 +236,8 @@ public class AppDbContext : DbContext
                 IsVegetarian = false,
                 IsAvailable = true,
                 ImageUrl = "/images/cheese.svg",
+                WeightGrams = 590,
+                IsSpicy = false,
 
                 CreatedAt = createdAt
             },
@@ -233,6 +251,8 @@ public class AppDbContext : DbContext
                 IsVegetarian = true,
                 IsAvailable = true,
                 ImageUrl = "/images/mushroom.svg",
+                WeightGrams = 550,
+                IsSpicy = false,
 
                 CreatedAt = createdAt
             },
@@ -246,6 +266,8 @@ public class AppDbContext : DbContext
                 IsVegetarian = false,
                 IsAvailable = true,
                 ImageUrl = "/images/sea.svg",
+                WeightGrams = 630,
+                IsSpicy = false,
 
                 CreatedAt = createdAt
             },
@@ -259,6 +281,8 @@ public class AppDbContext : DbContext
                 IsVegetarian = false,
                 IsAvailable = true,
                 ImageUrl = "/images/pepperoni-xl.svg",
+                WeightGrams = 900,
+                IsSpicy = true,
 
                 CreatedAt = createdAt
             });
