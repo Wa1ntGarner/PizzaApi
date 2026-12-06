@@ -17,26 +17,39 @@ export function CartProvider({ children }) {
   }, [items]);
 
   const addItem = (pizza, quantity = 1) => {
+    const key = `pizza-${pizza.id}`;
     setItems((prev) => {
-      const existing = prev.find((item) => item.pizzaId === pizza.id);
+      const existing = prev.find((item) => item.key === key);
       if (existing) {
         return prev.map((item) =>
-          item.pizzaId === pizza.id ? { ...item, quantity: item.quantity + quantity } : item
+          item.key === key ? { ...item, quantity: item.quantity + quantity } : item
+        );
+      }
+      return [...prev, { key, pizzaId: pizza.id, name: pizza.name, price: pizza.price, quantity }];
+    });
+  };
+
+  // Своя пицца из конструктора: цена уже посчитана с ингредиентами.
+  const addCustom = ({ pizzaId, name, price, ingredientIds, imageUrl }) => {
+    const key = `custom-${pizzaId}-${[...ingredientIds].sort((a, b) => a - b).join('-')}`;
+    setItems((prev) => {
+      const existing = prev.find((item) => item.key === key);
+      if (existing) {
+        return prev.map((item) =>
+          item.key === key ? { ...item, quantity: item.quantity + 1 } : item
         );
       }
       return [
         ...prev,
-        { pizzaId: pizza.id, name: pizza.name, price: pizza.price, quantity },
+        { key, pizzaId, name, price, ingredientIds, imageUrl, quantity: 1 },
       ];
     });
   };
 
-  const removeItem = (pizzaId) => setItems((prev) => prev.filter((item) => item.pizzaId !== pizzaId));
+  const removeItem = (key) => setItems((prev) => prev.filter((item) => item.key !== key));
 
-  const updateQuantity = (pizzaId, quantity) =>
-    setItems((prev) =>
-      prev.map((item) => (item.pizzaId === pizzaId ? { ...item, quantity } : item))
-    );
+  const updateQuantity = (key, quantity) =>
+    setItems((prev) => prev.map((item) => (item.key === key ? { ...item, quantity } : item)));
 
   const clear = () => setItems([]);
 
@@ -45,7 +58,7 @@ export function CartProvider({ children }) {
 
   return (
     <CartContext.Provider
-      value={{ items, addItem, removeItem, updateQuantity, clear, total, count }}
+      value={{ items, addItem, addCustom, removeItem, updateQuantity, clear, total, count }}
     >
       {children}
     </CartContext.Provider>
@@ -53,5 +66,9 @@ export function CartProvider({ children }) {
 }
 
 export function useCart() {
-  return useContext(CartContext);
+  const context = useContext(CartContext);
+  if (!context) {
+    throw new Error('useCart должен использоваться внутри CartProvider');
+  }
+  return context;
 }

@@ -173,11 +173,45 @@ public class OrderService : IOrderService
                 throw new InvalidOperationException($"Пицца «{pizza.Name}» недоступна для заказа.");
             }
 
+            var unitPrice = pizza.Price;
+            string? customName = null;
+            string? ingredientsSummary = null;
+
+            if (requestedItem.IngredientIds is { Count: > 0 })
+            {
+                var ingredientIds = requestedItem.IngredientIds.Distinct().ToList();
+                var ingredients = await _db.Ingredients
+                    .AsNoTracking()
+                    .Where(item => ingredientIds.Contains(item.Id))
+                    .ToListAsync(cancellationToken);
+
+                if (ingredients.Count != ingredientIds.Count)
+                {
+                    throw new InvalidOperationException("Некоторые ингредиенты не найдены.");
+                }
+
+                if (ingredients.Any(item => !item.IsAvailable))
+                {
+                    throw new InvalidOperationException("Один из выбранных ингредиентов недоступен.");
+                }
+
+                unitPrice += ingredients.Sum(item => item.Price);
+                ingredientsSummary = string.Join(", ", ingredients
+                    .OrderBy(item => item.SortOrder)
+                    .Select(item => item.Name));
+
+                customName = string.IsNullOrWhiteSpace(requestedItem.CustomName)
+                    ? $"Своя пицца на основе «{pizza.Name}»"
+                    : requestedItem.CustomName.Trim();
+            }
+
             order.Items.Add(new OrderItem
             {
                 PizzaId = pizza.Id,
                 Quantity = requestedItem.Quantity,
-                UnitPrice = pizza.Price
+                UnitPrice = unitPrice,
+                CustomName = customName,
+                IngredientsSummary = ingredientsSummary
             });
         }
 
@@ -266,6 +300,8 @@ public class OrderService : IOrderService
             {
                 PizzaId = item.PizzaId,
                 PizzaName = item.Pizza?.Name ?? string.Empty,
+                CustomName = item.CustomName,
+                IngredientsSummary = item.IngredientsSummary,
                 Quantity = item.Quantity,
                 UnitPrice = item.UnitPrice,
                 LineTotal = item.UnitPrice * item.Quantity

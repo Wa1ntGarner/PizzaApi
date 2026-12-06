@@ -38,7 +38,12 @@ export default function CartPage() {
     try {
       const order = await api.createOrder({
         ...form,
-        items: items.map((item) => ({ pizzaId: item.pizzaId, quantity: item.quantity })),
+        items: items.map((item) => ({
+          pizzaId: item.pizzaId,
+          quantity: item.quantity,
+          customName: item.ingredientIds ? item.name.slice(0, 100) : null,
+          ingredientIds: item.ingredientIds || null,
+        })),
       });
       setStatus(`Заказ №${order.id} оформлен! Итого: ${order.totalPrice} ₽.`);
       clear();
@@ -56,17 +61,20 @@ export default function CartPage() {
       {items.length > 0 && (
         <>
           {items.map((item) => (
-            <div key={item.pizzaId} className="cart-row">
-              <span style={{ flex: 1 }}>{item.name}</span>
+            <div key={item.key} className="cart-row">
+              <span style={{ flex: 1 }}>
+                {item.name}
+                {item.ingredientIds && <span className="cart-custom"> · своя пицца</span>}
+              </span>
               <input
                 type="number"
                 min="1"
                 max="20"
                 value={item.quantity}
-                onChange={(event) => updateQuantity(item.pizzaId, Number(event.target.value))}
+                onChange={(event) => updateQuantity(item.key, Number(event.target.value))}
               />
               <span>{item.price * item.quantity} ₽</span>
-              <button onClick={() => removeItem(item.pizzaId)}>✕</button>
+              <button onClick={() => removeItem(item.key)}>✕</button>
             </div>
           ))}
           <p>

@@ -264,3 +264,403 @@ form input {
   margin: 8px 0 16px;
   background: #fdf3e3;
 }
+/* ---------- шапка и подвал ---------- */
+.header-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-size: 13px;
+  line-height: 1.25;
+  margin-right: 12px;
+}
+
+.header-phone {
+  font-weight: 700;
+}
+
+.header-hours {
+  opacity: 0.85;
+}
+
+.footer {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  padding: 24px 32px 12px;
+  margin-top: 40px;
+  background: #2b1b12;
+  color: #f3e3d3;
+  font-size: 14px;
+}
+
+.footer-column {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.footer-bottom {
+  grid-column: 1 / -1;
+  border-top: 1px solid rgba(243, 227, 211, 0.25);
+  padding-top: 10px;
+  opacity: 0.7;
+  font-size: 12px;
+}
+
+/* ---------- главная: подборки ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 16px;
+  margin: 8px 0 24px;
+}
+
+.hero-card {
+  position: relative;
+  border-radius: 16px;
+  padding: 18px;
+  background: #fff8ee;
+  box-shadow: 0 8px 24px rgba(122, 74, 30, 0.12);
+  overflow: hidden;
+}
+
+.hero-best {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 16px;
+  align-items: center;
+}
+
+.hero-image {
+  width: 100%;
+  border-radius: 12px;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.hero-label {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: #c0392b;
+  color: #fff;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.hero-body h2 {
+  margin: 6px 0 4px;
+}
+
+.hero-meta {
+  color: #8a6b4f;
+  font-size: 13px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.hero-promo {
+  background: linear-gradient(140deg, #c0392b, #e07b39);
+  color: #fff;
+}
+
+.hero-promo a {
+  color: #fff;
+  font-weight: 700;
+}
+
+.popular {
+  margin-bottom: 24px;
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.popular-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.popular-card {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 10px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 4px 14px rgba(122, 74, 30, 0.1);
+  color: inherit;
+  text-decoration: none;
+}
+
+.popular-card img {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.popular-card div {
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+}
+
+.popular-sold {
+  color: #8a6b4f;
+  font-size: 12px;
+}
+
+/* ---------- админка: вкладки ---------- */
+.tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 12px 0 20px;
+}
+
+.tab {
+  color: #2b1b12;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid #e3cdb6;
+  background: #fff;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.tab-active {
+  color: #fff;
+  background: #c0392b;
+  border-color: #c0392b;
+  color: #fff;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10px 0 24px;
+  background: #fff;
+  font-size: 14px;
+}
+
+.table th,
+.table td {
+  border: 1px solid #ecd9c4;
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.table th {
+  background: #fdf1e3;
+  text-align: center;
+}
+
+.row-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.anchor-target {
+  scroll-margin-top: 90px;
+}
+
+.card-form {
+  max-width: 520px;
+  margin-bottom: 24px;
+}
+
+.muted {
+  color: #8a6b4f;
+  font-size: 12px;
+}
+
+/* ---------- конструктор ---------- */
+.constructor {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.constructor-visual {
+  position: sticky;
+  top: 90px;
+}
+
+.constructor-canvas {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #fdf3e3;
+  box-shadow: 0 10px 30px rgba(122, 74, 30, 0.18);
+}
+
+.constructor-base {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.constructor-toppings {
+  position: absolute;
+  inset: 0;
+}
+
+.constructor-topping {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-size: 30px;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.35));
+  animation: topping-pop 420ms cubic-bezier(0.2, 1.4, 0.5, 1) both;
+}
+
+@keyframes topping-pop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.2) rotate(-25deg);
+  }
+  60% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.18) rotate(6deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1) rotate(0);
+  }
+}
+
+.constructor-summary {
+  margin-top: 14px;
+  background: #fff;
+  border-radius: 14px;
+  padding: 14px 16px;
+  box-shadow: 0 6px 18px rgba(122, 74, 30, 0.12);
+  display: grid;
+  gap: 6px;
+}
+
+.constructor-summary > div {
+  display: flex;
+  justify-content: space-between;
+}
+
+.constructor-total {
+  border-top: 1px solid #ecd9c4;
+  padding-top: 6px;
+  font-size: 18px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.chip {
+  color: #2b1b12;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid #e3cdb6;
+  background: #fff;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.chip-active {
+  border-color: #c0392b;
+  background: #fdeceb;
+  box-shadow: inset 0 0 0 1px #c0392b;
+}
+
+.chip-price {
+  color: #8a6b4f;
+  font-size: 12px;
+}
+
+.ingredient-group h3 {
+  margin: 12px 0 6px;
+}
+
+.hint {
+  color: #8a6b4f;
+  font-size: 14px;
+}
+
+.cart-custom {
+  color: #8a6b4f;
+  font-size: 12px;
+}
+
+/* ---------- акции ---------- */
+.promo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.promo-card {
+  position: relative;
+  padding: 18px;
+  border-radius: 16px;
+  background: linear-gradient(140deg, #fff8ee, #fde9d6);
+  box-shadow: 0 8px 22px rgba(122, 74, 30, 0.12);
+}
+
+.promo-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: #c0392b;
+  color: #fff;
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.promo-discount {
+  display: inline-block;
+  font-size: 26px;
+  font-weight: 800;
+  color: #c0392b;
+}
+
+.promo-until {
+  font-size: 12px;
+  color: #8a6b4f;
+}
+
+@media (max-width: 900px) {
+  .hero,
+  .constructor,
+  .popular-row,
+  .footer {
+    grid-template-columns: 1fr;
+  }
+}

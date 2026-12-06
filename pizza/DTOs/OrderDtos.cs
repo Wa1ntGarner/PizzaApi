@@ -33,6 +33,12 @@ public class OrderItemDto
 
     public string PizzaName { get; set; } = string.Empty;
 
+    /// <summary>Название своей пиццы из конструктора, если позиция собрана вручную.</summary>
+    public string? CustomName { get; set; }
+
+    /// <summary>Ингредиенты своей пиццы через запятую.</summary>
+    public string? IngredientsSummary { get; set; }
+
     public int Quantity { get; set; }
 
     public decimal UnitPrice { get; set; }
@@ -71,6 +77,13 @@ public class CreateOrderItemRequest
 
     [Range(1, 20, ErrorMessage = "Количество одной пиццы должно быть от 1 до 20.")]
     public int Quantity { get; set; }
+
+    /// <summary>Название своей пиццы, собранной в конструкторе.</summary>
+    [MaxLength(100, ErrorMessage = "Название своей пиццы не должно превышать 100 символов.")]
+    public string? CustomName { get; set; }
+
+    /// <summary>Идентификаторы ингредиентов, выбранных в конструкторе.</summary>
+    public List<int>? IngredientIds { get; set; }
 }
 
 /// <summary>

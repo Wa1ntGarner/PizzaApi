@@ -67,4 +67,26 @@ export const api = {
   login: (data) => request('/auth/login', { method: 'POST', body: JSON.stringify(data) }),
   logout: () => request('/auth/logout', { method: 'POST' }),
   me: () => request('/auth/me'),
+
+  // Настройки сайта
+  getSettings: () => request('/settings'),
+  updateSettings: (data) => request('/settings', { method: 'PUT', body: JSON.stringify(data) }),
+
+  // Ингредиенты конструктора
+  getIngredients: (params = {}) => request(`/ingredients${buildQuery(params)}`),
+  createIngredient: (data) => request('/ingredients', { method: 'POST', body: JSON.stringify(data) }),
+  updateIngredient: (id, data) =>
+    request(`/ingredients/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
+  deleteIngredient: (id) => request(`/ingredients/${id}`, { method: 'DELETE' }),
+
+  // Акции
+  getPromotions: (params = {}) => request(`/promotions${buildQuery(params)}`),
+  createPromotion: (data) => request('/promotions', { method: 'POST', body: JSON.stringify(data) }),
+  updatePromotion: (id, data) =>
+    request(`/promotions/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
+  deletePromotion: (id) => request(`/promotions/${id}`, { method: 'DELETE' }),
+
+  // Подборки
+  getPopular: (count = 4) => request(`/pizzas/popular?count=${count}`),
+  getBestOfMonth: () => request('/pizzas/best-of-month'),
 };

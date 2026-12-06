@@ -19,6 +19,12 @@ public class AppDbContext : DbContext
 
     public DbSet<OrderItem> OrderItems => Set<OrderItem>();
 
+    public DbSet<Ingredient> Ingredients => Set<Ingredient>();
+
+    public DbSet<Promotion> Promotions => Set<Promotion>();
+
+    public DbSet<SiteSettings> SiteSettings => Set<SiteSettings>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
@@ -48,6 +54,8 @@ public class AppDbContext : DbContext
             entity.ToTable("OrderItems");
             entity.Property(item => item.UnitPrice).HasPrecision(9, 2);
             entity.Ignore(item => item.LineTotal);
+            entity.Property(item => item.CustomName).HasMaxLength(100);
+            entity.Property(item => item.IngredientsSummary).HasMaxLength(300);
 
             entity.HasOne(item => item.Order)
                 .WithMany(order => order.Items)
@@ -60,7 +68,37 @@ public class AppDbContext : DbContext
                 .OnDelete(DeleteBehavior.Restrict);
         });
 
+        modelBuilder.Entity<Ingredient>(entity =>
+        {
+            entity.ToTable("Ingredients");
+            entity.Property(item => item.Name).IsRequired().HasMaxLength(60);
+            entity.Property(item => item.Price).HasPrecision(9, 2);
+            entity.Property(item => item.Emoji).HasMaxLength(8);
+            entity.Property(item => item.Category).HasMaxLength(40);
+        });
+
+        modelBuilder.Entity<Promotion>(entity =>
+        {
+            entity.ToTable("Promotions");
+            entity.Property(item => item.Title).IsRequired().HasMaxLength(100);
+            entity.Property(item => item.Description).HasMaxLength(400);
+            entity.Property(item => item.Badge).HasMaxLength(20);
+            entity.Property(item => item.ImageUrl).HasMaxLength(300);
+        });
+
+        modelBuilder.Entity<SiteSettings>(entity =>
+        {
+            entity.ToTable("SiteSettings");
+            entity.Property(item => item.Phone).HasMaxLength(40);
+            entity.Property(item => item.WorkingHours).HasMaxLength(120);
+            entity.Property(item => item.Address).HasMaxLength(200);
+            entity.Property(item => item.Email).HasMaxLength(120);
+            entity.Property(item => item.DeliveryInfo).HasMaxLength(200);
+            entity.Property(item => item.Instagram).HasMaxLength(120);
+        });
+
         SeedData(modelBuilder);
+        SeedContent(modelBuilder);
     }
 
     private static void SeedData(ModelBuilder modelBuilder)
@@ -297,6 +335,60 @@ public class AppDbContext : DbContext
                 PizzaId = 4,
                 Quantity = 1,
                 UnitPrice = 720m
+            });
+    }
+
+    private static void SeedContent(ModelBuilder modelBuilder)
+    {
+        var ingredients = new[]
+        {
+            new Ingredient { Id = 1, Name = "Моцарелла", Price = 60m, Emoji = "🧀", Category = "Сыры", SortOrder = 1 },
+            new Ingredient { Id = 2, Name = "Пармезан", Price = 80m, Emoji = "🧀", Category = "Сыры", SortOrder = 2 },
+            new Ingredient { Id = 3, Name = "Пепперони", Price = 90m, Emoji = "🍕", Category = "Мясо", SortOrder = 3 },
+            new Ingredient { Id = 4, Name = "Ветчина", Price = 70m, Emoji = "🥓", Category = "Мясо", SortOrder = 4 },
+            new Ingredient { Id = 5, Name = "Бекон", Price = 80m, Emoji = "🥓", Category = "Мясо", SortOrder = 5 },
+            new Ingredient { Id = 6, Name = "Курица", Price = 75m, Emoji = "🍗", Category = "Мясо", SortOrder = 6 },
+            new Ingredient { Id = 7, Name = "Грибы", Price = 50m, Emoji = "🍄", Category = "Овощи", SortOrder = 7 },
+            new Ingredient { Id = 8, Name = "Оливки", Price = 45m, Emoji = "🫒", Category = "Овощи", SortOrder = 8 },
+            new Ingredient { Id = 9, Name = "Болгарский перец", Price = 40m, Emoji = "🫑", Category = "Овощи", SortOrder = 9 },
+            new Ingredient { Id = 10, Name = "Халапеньо", Price = 45m, Emoji = "🌶", Category = "Овощи", SortOrder = 10 },
+            new Ingredient { Id = 11, Name = "Ананас", Price = 55m, Emoji = "🍍", Category = "Овощи", SortOrder = 11 },
+            new Ingredient { Id = 12, Name = "Томаты", Price = 35m, Emoji = "🍅", Category = "Овощи", SortOrder = 12 },
+        };
+
+        modelBuilder.Entity<Ingredient>().HasData(ingredients);
+
+        modelBuilder.Entity<SiteSettings>().HasData(new SiteSettings
+        {
+            Id = 1,
+            Phone = "+7 (495) 123-45-67",
+            WorkingHours = "Ежедневно с 10:00 до 23:00",
+            Address = "Москва, ул. Пиццевая, 12",
+            Email = "hello@pizzadash.ru",
+            DeliveryInfo = "Доставка 149 ₽, бесплатно от 1000 ₽",
+            Instagram = "@pizzadash"
+        });
+
+        modelBuilder.Entity<Promotion>().HasData(
+            new Promotion
+            {
+                Id = 1,
+                Title = "−20 % на вторую пиццу",
+                Description = "Закажите две пиццы и получите скидку 20 % на вторую. Скидка действует ежедневно до закрытия.",
+                Badge = "Выгодно",
+                DiscountPercent = 20,
+                SortOrder = 1,
+                IsActive = true
+            },
+            new Promotion
+            {
+                Id = 2,
+                Title = "Бесплатная доставка от 1000 ₽",
+                Description = "Соберите заказ от 1000 ₽ — привезём бесплатно в пределах города.",
+                Badge = "Доставка",
+                DiscountPercent = 0,
+                SortOrder = 2,
+                IsActive = true
             });
     }
 }

@@ -22,6 +22,166 @@ namespace PizzaApi.Data.Migrations.App
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("PizzaApi.Models.Ingredient", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Category")
+                        .IsRequired()
+                        .HasMaxLength(40)
+                        .HasColumnType("nvarchar(40)");
+
+                    b.Property<string>("Emoji")
+                        .IsRequired()
+                        .HasMaxLength(8)
+                        .HasColumnType("nvarchar(8)");
+
+                    b.Property<bool>("IsAvailable")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(60)
+                        .HasColumnType("nvarchar(60)");
+
+                    b.Property<decimal>("Price")
+                        .HasPrecision(9, 2)
+                        .HasColumnType("decimal(9,2)");
+
+                    b.Property<int>("SortOrder")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Ingredients", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Category = "Сыры",
+                            Emoji = "🧀",
+                            IsAvailable = true,
+                            Name = "Моцарелла",
+                            Price = 60m,
+                            SortOrder = 1
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Category = "Сыры",
+                            Emoji = "🧀",
+                            IsAvailable = true,
+                            Name = "Пармезан",
+                            Price = 80m,
+                            SortOrder = 2
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Category = "Мясо",
+                            Emoji = "🍕",
+                            IsAvailable = true,
+                            Name = "Пепперони",
+                            Price = 90m,
+                            SortOrder = 3
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Category = "Мясо",
+                            Emoji = "🥓",
+                            IsAvailable = true,
+                            Name = "Ветчина",
+                            Price = 70m,
+                            SortOrder = 4
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Category = "Мясо",
+                            Emoji = "🥓",
+                            IsAvailable = true,
+                            Name = "Бекон",
+                            Price = 80m,
+                            SortOrder = 5
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Category = "Мясо",
+                            Emoji = "🍗",
+                            IsAvailable = true,
+                            Name = "Курица",
+                            Price = 75m,
+                            SortOrder = 6
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Category = "Овощи",
+                            Emoji = "🍄",
+                            IsAvailable = true,
+                            Name = "Грибы",
+                            Price = 50m,
+                            SortOrder = 7
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Category = "Овощи",
+                            Emoji = "🫒",
+                            IsAvailable = true,
+                            Name = "Оливки",
+                            Price = 45m,
+                            SortOrder = 8
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Category = "Овощи",
+                            Emoji = "🫑",
+                            IsAvailable = true,
+                            Name = "Болгарский перец",
+                            Price = 40m,
+                            SortOrder = 9
+                        },
+                        new
+                        {
+                            Id = 10,
+                            Category = "Овощи",
+                            Emoji = "🌶",
+                            IsAvailable = true,
+                            Name = "Халапеньо",
+                            Price = 45m,
+                            SortOrder = 10
+                        },
+                        new
+                        {
+                            Id = 11,
+                            Category = "Овощи",
+                            Emoji = "🍍",
+                            IsAvailable = true,
+                            Name = "Ананас",
+                            Price = 55m,
+                            SortOrder = 11
+                        },
+                        new
+                        {
+                            Id = 12,
+                            Category = "Овощи",
+                            Emoji = "🍅",
+                            IsAvailable = true,
+                            Name = "Томаты",
+                            Price = 35m,
+                            SortOrder = 12
+                        });
+                });
+
             modelBuilder.Entity("PizzaApi.Models.Order", b =>
                 {
                     b.Property<int>("Id")
@@ -101,6 +261,14 @@ namespace PizzaApi.Data.Migrations.App
                         .HasColumnType("int");
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("CustomName")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("IngredientsSummary")
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
 
                     b.Property<int>("OrderId")
                         .HasColumnType("int");
@@ -355,6 +523,126 @@ namespace PizzaApi.Data.Migrations.App
                             IsVegetarian = false,
                             Name = "Пепперони XL",
                             Price = 790m
+                        });
+                });
+
+            modelBuilder.Entity("PizzaApi.Models.Promotion", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Badge")
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasMaxLength(400)
+                        .HasColumnType("nvarchar(400)");
+
+                    b.Property<int>("DiscountPercent")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("EndsAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("ImageUrl")
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("SortOrder")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Promotions", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Badge = "Выгодно",
+                            Description = "Закажите две пиццы и получите скидку 20 % на вторую. Скидка действует ежедневно до закрытия.",
+                            DiscountPercent = 20,
+                            IsActive = true,
+                            SortOrder = 1,
+                            Title = "−20 % на вторую пиццу"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Badge = "Доставка",
+                            Description = "Соберите заказ от 1000 ₽ — привезём бесплатно в пределах города.",
+                            DiscountPercent = 0,
+                            IsActive = true,
+                            SortOrder = 2,
+                            Title = "Бесплатная доставка от 1000 ₽"
+                        });
+                });
+
+            modelBuilder.Entity("PizzaApi.Models.SiteSettings", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Address")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("DeliveryInfo")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasMaxLength(120)
+                        .HasColumnType("nvarchar(120)");
+
+                    b.Property<string>("Instagram")
+                        .IsRequired()
+                        .HasMaxLength(120)
+                        .HasColumnType("nvarchar(120)");
+
+                    b.Property<string>("Phone")
+                        .IsRequired()
+                        .HasMaxLength(40)
+                        .HasColumnType("nvarchar(40)");
+
+                    b.Property<string>("WorkingHours")
+                        .IsRequired()
+                        .HasMaxLength(120)
+                        .HasColumnType("nvarchar(120)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("SiteSettings", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Address = "Москва, ул. Пиццевая, 12",
+                            DeliveryInfo = "Доставка 149 ₽, бесплатно от 1000 ₽",
+                            Email = "hello@pizzadash.ru",
+                            Instagram = "@pizzadash",
+                            Phone = "+7 (495) 123-45-67",
+                            WorkingHours = "Ежедневно с 10:00 до 23:00"
                         });
                 });
 

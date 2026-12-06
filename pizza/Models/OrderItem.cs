@@ -20,5 +20,11 @@ public class OrderItem
 
     public decimal UnitPrice { get; set; }
 
+    /// <summary>Название своей пиццы из конструктора; пусто для позиций меню.</summary>
+    public string? CustomName { get; set; }
+
+    /// <summary>Перечень добавленных ингредиентов для конструктора.</summary>
+    public string? IngredientsSummary { get; set; }
+
     public decimal LineTotal => UnitPrice * Quantity;
 }
