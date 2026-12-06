@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="675" viewBox="0 0 900 675">
+  <defs>
+    <linearGradient id="wood-bbqsvg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3a2418"/>
+      <stop offset="0.5" stop-color="#4a2f1e"/>
+      <stop offset="1" stop-color="#2e1b11"/>
+    </linearGradient>
+    <radialGradient id="light-bbqsvg" cx="50%" cy="42%" r="60%">
+      <stop offset="0" stop-color="#ffd9a8" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ffd9a8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="crust-bbqsvg" cx="50%" cy="45%" r="55%">
+      <stop offset="0.62" stop-color="#e0b070"/>
+      <stop offset="0.78" stop-color="#cf9448"/>
+      <stop offset="1" stop-color="#a9702f"/>
+    </radialGradient>
+    <radialGradient id="dough-bbqsvg" cx="45%" cy="40%" r="62%">
+      <stop offset="0" stop-color="#f5d9a8"/>
+      <stop offset="1" stop-color="#e9c07a"/>
+    </radialGradient>
+    <radialGradient id="sauce-bbqsvg" cx="50%" cy="45%" r="55%">
+      <stop offset="0" stop-color="#c84534"/>
+      <stop offset="1" stop-color="#b83a2b"/>
+    </radialGradient>
+    <radialGradient id="cheese-bbqsvg" cx="42%" cy="38%" r="62%">
+      <stop offset="0" stop-color="#fbe9b0"/>
+      <stop offset="1" stop-color="#f6d06a"/>
+    </radialGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#4a2408" flood-opacity="0.35"/>
+    </filter>
+    <filter id="pizza-shadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#160c06" flood-opacity="0.65"/>
+    </filter>
+    <radialGradient id="vignette-bbqsvg" cx="50%" cy="50%" r="72%">
+      <stop offset="0.55" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.45"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="900" height="675" fill="url(#wood-bbqsvg)"/>
+  <g opacity="0.35">
+    <rect x="0" y="120" width="900" height="10" fill="#1c1009"/>
+    <rect x="0" y="330" width="900" height="8" fill="#1c1009"/>
+    <rect x="0" y="520" width="900" height="9" fill="#1c1009"/>
+  </g>
+  <ellipse cx="450" cy="367.5" rx="390" ry="300" fill="url(#light-bbqsvg)"/>
+
+  <g filter="url(#pizza-shadow)"><circle cx="450" cy="337.5" r="286" fill="url(#crust-bbqsvg)"/>
+       <circle cx="450" cy="337.5" r="286" fill="none" stroke="#8d5a22" stroke-width="4" opacity="0.5"/>
+       <circle cx="450" cy="337.5" r="270" fill="url(#dough-bbqsvg)"/>
+       <circle cx="450" cy="337.5" r="244" fill="url(#sauce-bbqsvg)" opacity="0.95"/>
+       <circle cx="450" cy="337.5" r="230" fill="url(#cheese-bbqsvg)"/>
+       <ellipse cx="323.8" cy="214.4" rx="30.5" ry="19.9" fill="#c87f3a" transform="rotate(208 323.8 214.4)" filter="url(#soft)"/>
+<ellipse cx="391.5" cy="318.3" rx="21.2" ry="13.8" fill="#b5651d" transform="rotate(235 391.5 318.3)" filter="url(#soft)"/>
+<ellipse cx="319.4" cy="286.0" rx="24.1" ry="15.8" fill="#b5651d" transform="rotate(130 319.4 286.0)" filter="url(#soft)"/>
+<ellipse cx="296.5" cy="400.9" rx="23.6" ry="15.4" fill="#c87f3a" transform="rotate(134 296.5 400.9)" filter="url(#soft)"/>
+<ellipse cx="267.9" cy="326.2" rx="30.5" ry="20.0" fill="#b5651d" transform="rotate(66 267.9 326.2)" filter="url(#soft)"/>
+<ellipse cx="491.7" cy="307.2" rx="25.5" ry="16.7" fill="#c87f3a" transform="rotate(217 491.7 307.2)" filter="url(#soft)"/>
+<ellipse cx="543.7" cy="306.4" rx="23.2" ry="15.2" fill="#c87f3a" transform="rotate(263 543.7 306.4)" filter="url(#soft)"/>
+<ellipse cx="296.6" cy="448.6" rx="32.7" ry="21.4" fill="#b5651d" transform="rotate(172 296.6 448.6)" filter="url(#soft)"/>
+<ellipse cx="516.2" cy="405.8" rx="23.8" ry="15.6" fill="#c87f3a" transform="rotate(179 516.2 405.8)" filter="url(#soft)"/>
+<ellipse cx="379.6" cy="404.0" rx="23.8" ry="15.6" fill="#8f4a12" transform="rotate(138 379.6 404.0)" filter="url(#soft)"/>
+<ellipse cx="626.3" cy="414.1" rx="29.8" ry="19.5" fill="#b5651d" transform="rotate(73 626.3 414.1)" filter="url(#soft)"/>
+<ellipse cx="425.8" cy="425.7" rx="27.2" ry="17.8" fill="#c87f3a" transform="rotate(85 425.8 425.7)" filter="url(#soft)"/>
+<ellipse cx="484.4" cy="188.4" rx="23.6" ry="15.4" fill="#8f4a12" transform="rotate(354 484.4 188.4)" filter="url(#soft)"/>
+<circle cx="524.3" cy="423.8" r="14" fill="none" stroke="#7e3f9c" stroke-width="7" opacity="0.85"/>
+<circle cx="487.7" cy="173.6" r="14" fill="none" stroke="#7e3f9c" stroke-width="7" opacity="0.85"/>
+<circle cx="503.8" cy="236.3" r="14" fill="none" stroke="#7e3f9c" stroke-width="7" opacity="0.85"/>
+<circle cx="261.0" cy="369.8" r="14" fill="none" stroke="#7e3f9c" stroke-width="7" opacity="0.85"/>
+<circle cx="588.4" cy="280.9" r="14" fill="none" stroke="#7e3f9c" stroke-width="7" opacity="0.85"/>
+<circle cx="364.7" cy="486.8" r="14" fill="none" stroke="#7e3f9c" stroke-width="7" opacity="0.85"/>
+<circle cx="346.8" cy="204.6" r="14" fill="none" stroke="#7e3f9c" stroke-width="7" opacity="0.85"/>
+<path d="M 300 447.5 q 150 -80 300 0" stroke="#4a2408" stroke-width="10" fill="none" opacity="0.75" stroke-linecap="round"/></g>
+
+  <rect width="900" height="675" fill="url(#vignette-bbqsvg)"/>
+</svg>

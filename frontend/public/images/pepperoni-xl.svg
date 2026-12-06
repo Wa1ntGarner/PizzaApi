@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="675" viewBox="0 0 900 675">
+  <defs>
+    <linearGradient id="wood-pepperonixlsvg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3a2418"/>
+      <stop offset="0.5" stop-color="#4a2f1e"/>
+      <stop offset="1" stop-color="#2e1b11"/>
+    </linearGradient>
+    <radialGradient id="light-pepperonixlsvg" cx="50%" cy="42%" r="60%">
+      <stop offset="0" stop-color="#ffd9a8" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ffd9a8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="crust-pepperonixlsvg" cx="50%" cy="45%" r="55%">
+      <stop offset="0.62" stop-color="#e0b070"/>
+      <stop offset="0.78" stop-color="#cf9448"/>
+      <stop offset="1" stop-color="#a9702f"/>
+    </radialGradient>
+    <radialGradient id="dough-pepperonixlsvg" cx="45%" cy="40%" r="62%">
+      <stop offset="0" stop-color="#f5d9a8"/>
+      <stop offset="1" stop-color="#e9c07a"/>
+    </radialGradient>
+    <radialGradient id="sauce-pepperonixlsvg" cx="50%" cy="45%" r="55%">
+      <stop offset="0" stop-color="#c84534"/>
+      <stop offset="1" stop-color="#b83a2b"/>
+    </radialGradient>
+    <radialGradient id="cheese-pepperonixlsvg" cx="42%" cy="38%" r="62%">
+      <stop offset="0" stop-color="#fbe9b0"/>
+      <stop offset="1" stop-color="#f6d06a"/>
+    </radialGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#4a2408" flood-opacity="0.35"/>
+    </filter>
+    <filter id="pizza-shadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#160c06" flood-opacity="0.65"/>
+    </filter>
+    <radialGradient id="vignette-pepperonixlsvg" cx="50%" cy="50%" r="72%">
+      <stop offset="0.55" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.45"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="900" height="675" fill="url(#wood-pepperonixlsvg)"/>
+  <g opacity="0.35">
+    <rect x="0" y="120" width="900" height="10" fill="#1c1009"/>
+    <rect x="0" y="330" width="900" height="8" fill="#1c1009"/>
+    <rect x="0" y="520" width="900" height="9" fill="#1c1009"/>
+  </g>
+  <ellipse cx="450" cy="367.5" rx="390" ry="300" fill="url(#light-pepperonixlsvg)"/>
+
+  <g filter="url(#pizza-shadow)"><circle cx="450" cy="337.5" r="286" fill="url(#crust-pepperonixlsvg)"/>
+       <circle cx="450" cy="337.5" r="286" fill="none" stroke="#8d5a22" stroke-width="4" opacity="0.5"/>
+       <circle cx="450" cy="337.5" r="270" fill="url(#dough-pepperonixlsvg)"/>
+       <circle cx="450" cy="337.5" r="244" fill="url(#sauce-pepperonixlsvg)" opacity="0.95"/>
+       <circle cx="450" cy="337.5" r="230" fill="url(#cheese-pepperonixlsvg)"/>
+       <g filter="url(#soft)">
+        <circle cx="514.6" cy="197.6" r="31.3" fill="#a8342a"/>
+        <circle cx="509.0" cy="191.3" r="25.6" fill="#c1483a"/>
+        <circle cx="505.3" cy="187.6" r="9.4" fill="#d96a55" opacity="0.75"/>
+      </g>
+<g filter="url(#soft)">
+        <circle cx="273.5" cy="403.5" r="36.6" fill="#a8342a"/>
+        <circle cx="266.9" cy="396.2" r="30.0" fill="#c1483a"/>
+        <circle cx="262.5" cy="391.8" r="11.0" fill="#d96a55" opacity="0.75"/>
+      </g>
+<g filter="url(#soft)">
+        <circle cx="407.2" cy="499.9" r="34.4" fill="#a8342a"/>
+        <circle cx="401.0" cy="493.0" r="28.2" fill="#c1483a"/>
+        <circle cx="396.9" cy="488.9" r="10.3" fill="#d96a55" opacity="0.75"/>
+      </g>
+<g filter="url(#soft)">
+        <circle cx="493.3" cy="376.4" r="48.2" fill="#a8342a"/>
+        <circle cx="484.6" cy="366.8" r="39.5" fill="#c1483a"/>
+        <circle cx="478.8" cy="361.0" r="14.5" fill="#d96a55" opacity="0.75"/>
+      </g>
+<g filter="url(#soft)">
+        <circle cx="382.3" cy="383.2" r="44.7" fill="#a8342a"/>
+        <circle cx="374.3" cy="374.2" r="36.7" fill="#c1483a"/>
+        <circle cx="368.9" cy="368.9" r="13.4" fill="#d96a55" opacity="0.75"/>
+      </g>
+<g filter="url(#soft)">
+        <circle cx="431.6" cy="175.0" r="46.6" fill="#a8342a"/>
+        <circle cx="423.2" cy="165.6" r="38.2" fill="#c1483a"/>
+        <circle cx="417.6" cy="160.1" r="14.0" fill="#d96a55" opacity="0.75"/>
+      </g>
+<g filter="url(#soft)">
+        <circle cx="294.9" cy="237.1" r="34.0" fill="#a8342a"/>
+        <circle cx="288.7" cy="230.3" r="27.8" fill="#c1483a"/>
+        <circle cx="284.7" cy="226.2" r="10.2" fill="#d96a55" opacity="0.75"/>
+      </g>
+<g filter="url(#soft)">
+        <circle cx="569.3" cy="446.0" r="47.0" fill="#a8342a"/>
+        <circle cx="560.8" cy="436.5" r="38.6" fill="#c1483a"/>
+        <circle cx="555.2" cy="430.9" r="14.1" fill="#d96a55" opacity="0.75"/>
+      </g>
+<g filter="url(#soft)">
+        <circle cx="593.3" cy="283.6" r="33.7" fill="#a8342a"/>
+        <circle cx="587.2" cy="276.9" r="27.7" fill="#c1483a"/>
+        <circle cx="583.1" cy="272.8" r="10.1" fill="#d96a55" opacity="0.75"/>
+      </g>
+<g filter="url(#soft)">
+        <circle cx="453.2" cy="290.4" r="44.0" fill="#a8342a"/>
+        <circle cx="445.2" cy="281.6" r="36.1" fill="#c1483a"/>
+        <circle cx="440.0" cy="276.4" r="13.2" fill="#d96a55" opacity="0.75"/>
+      </g>
+<g filter="url(#soft)">
+        <circle cx="380.2" cy="236.5" r="31.2" fill="#a8342a"/>
+        <circle cx="374.6" cy="230.2" r="25.5" fill="#c1483a"/>
+        <circle cx="370.8" cy="226.5" r="9.3" fill="#d96a55" opacity="0.75"/>
+      </g>
+<g filter="url(#soft)">
+        <circle cx="499.5" cy="498.5" r="37.2" fill="#a8342a"/>
+        <circle cx="492.8" cy="491.1" r="30.5" fill="#c1483a"/>
+        <circle cx="488.3" cy="486.6" r="11.2" fill="#d96a55" opacity="0.75"/>
+      </g>
+<ellipse cx="412.7" cy="402.7" rx="20.8" ry="15.0" fill="#fffdf3" opacity="0.9" transform="rotate(74 412.7 402.7)"/>
+<ellipse cx="497.2" cy="478.5" rx="25.4" ry="18.3" fill="#fffdf3" opacity="0.9" transform="rotate(202 497.2 478.5)"/>
+<ellipse cx="390.1" cy="267.6" rx="28.9" ry="20.8" fill="#fffdf3" opacity="0.9" transform="rotate(296 390.1 267.6)"/>
+<ellipse cx="381.2" cy="498.5" rx="30.5" ry="22.0" fill="#fffdf3" opacity="0.9" transform="rotate(138 381.2 498.5)"/></g>
+
+  <rect width="900" height="675" fill="url(#vignette-pepperonixlsvg)"/>
+</svg>

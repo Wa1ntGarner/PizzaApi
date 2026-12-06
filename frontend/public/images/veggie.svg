@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="675" viewBox="0 0 900 675">
+  <defs>
+    <linearGradient id="wood-veggiesvg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3a2418"/>
+      <stop offset="0.5" stop-color="#4a2f1e"/>
+      <stop offset="1" stop-color="#2e1b11"/>
+    </linearGradient>
+    <radialGradient id="light-veggiesvg" cx="50%" cy="42%" r="60%">
+      <stop offset="0" stop-color="#ffd9a8" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ffd9a8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="crust-veggiesvg" cx="50%" cy="45%" r="55%">
+      <stop offset="0.62" stop-color="#e0b070"/>
+      <stop offset="0.78" stop-color="#cf9448"/>
+      <stop offset="1" stop-color="#a9702f"/>
+    </radialGradient>
+    <radialGradient id="dough-veggiesvg" cx="45%" cy="40%" r="62%">
+      <stop offset="0" stop-color="#f5d9a8"/>
+      <stop offset="1" stop-color="#e9c07a"/>
+    </radialGradient>
+    <radialGradient id="sauce-veggiesvg" cx="50%" cy="45%" r="55%">
+      <stop offset="0" stop-color="#c84534"/>
+      <stop offset="1" stop-color="#b83a2b"/>
+    </radialGradient>
+    <radialGradient id="cheese-veggiesvg" cx="42%" cy="38%" r="62%">
+      <stop offset="0" stop-color="#fbe9b0"/>
+      <stop offset="1" stop-color="#f6d06a"/>
+    </radialGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#4a2408" flood-opacity="0.35"/>
+    </filter>
+    <filter id="pizza-shadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#160c06" flood-opacity="0.65"/>
+    </filter>
+    <radialGradient id="vignette-veggiesvg" cx="50%" cy="50%" r="72%">
+      <stop offset="0.55" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.45"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="900" height="675" fill="url(#wood-veggiesvg)"/>
+  <g opacity="0.35">
+    <rect x="0" y="120" width="900" height="10" fill="#1c1009"/>
+    <rect x="0" y="330" width="900" height="8" fill="#1c1009"/>
+    <rect x="0" y="520" width="900" height="9" fill="#1c1009"/>
+  </g>
+  <ellipse cx="450" cy="367.5" rx="390" ry="300" fill="url(#light-veggiesvg)"/>
+
+  <g filter="url(#pizza-shadow)"><circle cx="450" cy="337.5" r="286" fill="url(#crust-veggiesvg)"/>
+       <circle cx="450" cy="337.5" r="286" fill="none" stroke="#8d5a22" stroke-width="4" opacity="0.5"/>
+       <circle cx="450" cy="337.5" r="270" fill="url(#dough-veggiesvg)"/>
+       <circle cx="450" cy="337.5" r="244" fill="url(#sauce-veggiesvg)" opacity="0.95"/>
+       <circle cx="450" cy="337.5" r="230" fill="url(#cheese-veggiesvg)"/>
+       <ellipse cx="298.1" cy="352.5" rx="22.0" ry="14.4" fill="#e8b83e" transform="rotate(243 298.1 352.5)" filter="url(#soft)"/>
+<ellipse cx="377.9" cy="416.2" rx="25.4" ry="16.6" fill="#d94f3d" transform="rotate(171 377.9 416.2)" filter="url(#soft)"/>
+<ellipse cx="453.5" cy="432.0" rx="33.7" ry="22.0" fill="#e8b83e" transform="rotate(358 453.5 432.0)" filter="url(#soft)"/>
+<ellipse cx="533.4" cy="459.0" rx="32.3" ry="21.1" fill="#d94f3d" transform="rotate(301 533.4 459.0)" filter="url(#soft)"/>
+<ellipse cx="461.7" cy="276.6" rx="27.4" ry="17.9" fill="#d94f3d" transform="rotate(227 461.7 276.6)" filter="url(#soft)"/>
+<ellipse cx="541.5" cy="367.6" rx="33.2" ry="21.7" fill="#d94f3d" transform="rotate(103 541.5 367.6)" filter="url(#soft)"/>
+<ellipse cx="423.0" cy="484.7" rx="30.3" ry="19.8" fill="#e8b83e" transform="rotate(359 423.0 484.7)" filter="url(#soft)"/>
+<ellipse cx="348.8" cy="319.2" rx="31.5" ry="20.6" fill="#d94f3d" transform="rotate(220 348.8 319.2)" filter="url(#soft)"/>
+<ellipse cx="615.9" cy="323.9" rx="33.2" ry="21.7" fill="#e8b83e" transform="rotate(5 615.9 323.9)" filter="url(#soft)"/>
+<ellipse cx="522.1" cy="336.7" rx="18.0" ry="8.2" fill="#4fa556" transform="rotate(179 522.1 336.7)" opacity="0.95"/>
+<ellipse cx="515.8" cy="380.5" rx="25.8" ry="11.7" fill="#3f8f45" transform="rotate(195 515.8 380.5)" opacity="0.95"/>
+<ellipse cx="485.6" cy="471.7" rx="26.7" ry="12.1" fill="#2f7d36" transform="rotate(292 485.6 471.7)" opacity="0.95"/>
+<ellipse cx="267.9" cy="349.2" rx="21.7" ry="9.9" fill="#3f8f45" transform="rotate(259 267.9 349.2)" opacity="0.95"/>
+<ellipse cx="497.6" cy="517.2" rx="22.1" ry="10.1" fill="#3f8f45" transform="rotate(18 497.6 517.2)" opacity="0.95"/>
+<ellipse cx="604.4" cy="334.2" rx="24.0" ry="10.9" fill="#2f7d36" transform="rotate(163 604.4 334.2)" opacity="0.95"/>
+<ellipse cx="579.6" cy="369.0" rx="22.7" ry="10.3" fill="#4fa556" transform="rotate(350 579.6 369.0)" opacity="0.95"/>
+<ellipse cx="421.0" cy="253.6" rx="20.8" ry="9.5" fill="#3f8f45" transform="rotate(46 421.0 253.6)" opacity="0.95"/>
+<ellipse cx="404.6" cy="332.4" rx="20.1" ry="9.1" fill="#4fa556" transform="rotate(95 404.6 332.4)" opacity="0.95"/>
+<ellipse cx="459.8" cy="243.4" rx="22.9" ry="10.4" fill="#4fa556" transform="rotate(102 459.8 243.4)" opacity="0.95"/>
+<circle cx="292.8" cy="325.5" r="15" fill="none" stroke="#7b4fa8" stroke-width="8" opacity="0.9"/>
+<circle cx="586.1" cy="436.2" r="15" fill="none" stroke="#7b4fa8" stroke-width="8" opacity="0.9"/>
+<circle cx="354.3" cy="447.9" r="15" fill="none" stroke="#7b4fa8" stroke-width="8" opacity="0.9"/>
+<circle cx="320.8" cy="247.3" r="15" fill="none" stroke="#7b4fa8" stroke-width="8" opacity="0.9"/>
+<circle cx="473.6" cy="498.7" r="15" fill="none" stroke="#7b4fa8" stroke-width="8" opacity="0.9"/>
+<circle cx="261.4" cy="378.8" r="15" fill="none" stroke="#7b4fa8" stroke-width="8" opacity="0.9"/></g>
+
+  <rect width="900" height="675" fill="url(#vignette-veggiesvg)"/>
+</svg>

@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="675" viewBox="0 0 900 675">
+  <defs>
+    <linearGradient id="wood-mushroomsvg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3a2418"/>
+      <stop offset="0.5" stop-color="#4a2f1e"/>
+      <stop offset="1" stop-color="#2e1b11"/>
+    </linearGradient>
+    <radialGradient id="light-mushroomsvg" cx="50%" cy="42%" r="60%">
+      <stop offset="0" stop-color="#ffd9a8" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ffd9a8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="crust-mushroomsvg" cx="50%" cy="45%" r="55%">
+      <stop offset="0.62" stop-color="#e0b070"/>
+      <stop offset="0.78" stop-color="#cf9448"/>
+      <stop offset="1" stop-color="#a9702f"/>
+    </radialGradient>
+    <radialGradient id="dough-mushroomsvg" cx="45%" cy="40%" r="62%">
+      <stop offset="0" stop-color="#f5d9a8"/>
+      <stop offset="1" stop-color="#e9c07a"/>
+    </radialGradient>
+    <radialGradient id="sauce-mushroomsvg" cx="50%" cy="45%" r="55%">
+      <stop offset="0" stop-color="#c84534"/>
+      <stop offset="1" stop-color="#b83a2b"/>
+    </radialGradient>
+    <radialGradient id="cheese-mushroomsvg" cx="42%" cy="38%" r="62%">
+      <stop offset="0" stop-color="#fbe9b0"/>
+      <stop offset="1" stop-color="#f6d06a"/>
+    </radialGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#4a2408" flood-opacity="0.35"/>
+    </filter>
+    <filter id="pizza-shadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#160c06" flood-opacity="0.65"/>
+    </filter>
+    <radialGradient id="vignette-mushroomsvg" cx="50%" cy="50%" r="72%">
+      <stop offset="0.55" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.45"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="900" height="675" fill="url(#wood-mushroomsvg)"/>
+  <g opacity="0.35">
+    <rect x="0" y="120" width="900" height="10" fill="#1c1009"/>
+    <rect x="0" y="330" width="900" height="8" fill="#1c1009"/>
+    <rect x="0" y="520" width="900" height="9" fill="#1c1009"/>
+  </g>
+  <ellipse cx="450" cy="367.5" rx="390" ry="300" fill="url(#light-mushroomsvg)"/>
+
+  <g filter="url(#pizza-shadow)"><circle cx="450" cy="337.5" r="286" fill="url(#crust-mushroomsvg)"/>
+       <circle cx="450" cy="337.5" r="286" fill="none" stroke="#8d5a22" stroke-width="4" opacity="0.5"/>
+       <circle cx="450" cy="337.5" r="270" fill="url(#dough-mushroomsvg)"/>
+       <circle cx="450" cy="337.5" r="244" fill="url(#sauce-mushroomsvg)" opacity="0.95"/>
+       <circle cx="450" cy="337.5" r="230" fill="url(#cheese-mushroomsvg)"/>
+       <ellipse cx="626.6" cy="418.5" rx="35.3" ry="25.4" fill="#fffdf3" opacity="0.9" transform="rotate(71 626.6 418.5)"/>
+<ellipse cx="464.9" cy="453.4" rx="26.9" ry="19.4" fill="#fffdf3" opacity="0.9" transform="rotate(231 464.9 453.4)"/>
+<ellipse cx="367.2" cy="458.9" rx="35.0" ry="25.2" fill="#fffdf3" opacity="0.9" transform="rotate(325 367.2 458.9)"/>
+<ellipse cx="422.4" cy="418.5" rx="32.9" ry="23.7" fill="#fffdf3" opacity="0.9" transform="rotate(358 422.4 418.5)"/>
+<ellipse cx="492.9" cy="350.8" rx="22.8" ry="16.4" fill="#fffdf3" opacity="0.9" transform="rotate(100 492.9 350.8)"/>
+<ellipse cx="283.1" cy="380.0" rx="31.6" ry="22.8" fill="#fffdf3" opacity="0.9" transform="rotate(145 283.1 380.0)"/>
+<ellipse cx="291.3" cy="244.4" rx="30.1" ry="21.7" fill="#fffdf3" opacity="0.9" transform="rotate(334 291.3 244.4)"/>
+<ellipse cx="406.6" cy="226.2" rx="29.6" ry="21.3" fill="#fffdf3" opacity="0.9" transform="rotate(324 406.6 226.2)"/>
+<g transform="rotate(329 328.2 268.2)" filter="url(#soft)">
+        <ellipse cx="328.2" cy="268.2" rx="30" ry="17" fill="#9c7a52"/>
+        <ellipse cx="328.2" cy="264.2" rx="19" ry="9" fill="#d8bd94"/>
+      </g>
+<g transform="rotate(188 453.1 176.1)" filter="url(#soft)">
+        <ellipse cx="453.1" cy="176.1" rx="30" ry="17" fill="#9c7a52"/>
+        <ellipse cx="453.1" cy="172.1" rx="19" ry="9" fill="#d8bd94"/>
+      </g>
+<g transform="rotate(103 538.1 365.6)" filter="url(#soft)">
+        <ellipse cx="538.1" cy="365.6" rx="30" ry="17" fill="#9c7a52"/>
+        <ellipse cx="538.1" cy="361.6" rx="19" ry="9" fill="#d8bd94"/>
+      </g>
+<g transform="rotate(38 386.4 412.6)" filter="url(#soft)">
+        <ellipse cx="386.4" cy="412.6" rx="30" ry="17" fill="#9c7a52"/>
+        <ellipse cx="386.4" cy="408.6" rx="19" ry="9" fill="#d8bd94"/>
+      </g>
+<g transform="rotate(162 554.6 193.3)" filter="url(#soft)">
+        <ellipse cx="554.6" cy="193.3" rx="30" ry="17" fill="#9c7a52"/>
+        <ellipse cx="554.6" cy="189.3" rx="19" ry="9" fill="#d8bd94"/>
+      </g>
+<g transform="rotate(276 472.6 302.7)" filter="url(#soft)">
+        <ellipse cx="472.6" cy="302.7" rx="30" ry="17" fill="#9c7a52"/>
+        <ellipse cx="472.6" cy="298.7" rx="19" ry="9" fill="#d8bd94"/>
+      </g>
+<g transform="rotate(20 368.5 471.3)" filter="url(#soft)">
+        <ellipse cx="368.5" cy="471.3" rx="30" ry="17" fill="#9c7a52"/>
+        <ellipse cx="368.5" cy="467.3" rx="19" ry="9" fill="#d8bd94"/>
+      </g>
+<g transform="rotate(98 279.7 332.2)" filter="url(#soft)">
+        <ellipse cx="279.7" cy="332.2" rx="30" ry="17" fill="#9c7a52"/>
+        <ellipse cx="279.7" cy="328.2" rx="19" ry="9" fill="#d8bd94"/>
+      </g>
+<g transform="rotate(200 597.7 340.1)" filter="url(#soft)">
+        <ellipse cx="597.7" cy="340.1" rx="30" ry="17" fill="#9c7a52"/>
+        <ellipse cx="597.7" cy="336.1" rx="19" ry="9" fill="#d8bd94"/>
+      </g>
+<g transform="rotate(293 396.7 166.0)" filter="url(#soft)">
+        <ellipse cx="396.7" cy="166.0" rx="30" ry="17" fill="#9c7a52"/>
+        <ellipse cx="396.7" cy="162.0" rx="19" ry="9" fill="#d8bd94"/>
+      </g>
+<g transform="rotate(330 515.4 228.4)" filter="url(#soft)">
+        <ellipse cx="515.4" cy="228.4" rx="30" ry="17" fill="#9c7a52"/>
+        <ellipse cx="515.4" cy="224.4" rx="19" ry="9" fill="#d8bd94"/>
+      </g>
+<g transform="rotate(117 538.1 300.8)" filter="url(#soft)">
+        <ellipse cx="538.1" cy="300.8" rx="30" ry="17" fill="#9c7a52"/>
+        <ellipse cx="538.1" cy="296.8" rx="19" ry="9" fill="#d8bd94"/>
+      </g>
+<g transform="rotate(97 407.8 297.8)" filter="url(#soft)">
+        <ellipse cx="407.8" cy="297.8" rx="30" ry="17" fill="#9c7a52"/>
+        <ellipse cx="407.8" cy="293.8" rx="19" ry="9" fill="#d8bd94"/>
+      </g></g>
+
+  <rect width="900" height="675" fill="url(#vignette-mushroomsvg)"/>
+</svg>
